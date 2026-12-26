@@ -1,5 +1,34 @@
 // وەرگێڕانی Spony. هەر دێڕێک: کوردی|English|العربية. کوردی سەرچاوەیە و دەبێت ڕێک وەک نووسینی ناو index.html بێت.
-window.LANG=`هەژماری نوێ|New account|حساب جديد
+window.LANG=`گەیشتن بە خەڵک|Reach|الوصول
+زۆرترین کەس پۆستەکە ببینن|Show it to the most people|يراه أكبر عدد من الناس
+پۆستەکەت وێنەیە. TikTok ئامانجی «ڤیو» بۆ وێنە ڕێگە نادات، بۆیە ئەمانەمان بۆ ئامادە کردوویت کە بۆ وێنە باشترینن.|Your post is photos. TikTok does not allow the views goal for photos, so here are the goals that work best for them.|منشورك صور. لا يسمح TikTok بهدف المشاهدات للصور، لذلك هذه هي الأهداف الأنسب لها.
+ئاگادارکردنەوەکان|Notifications|الإشعارات
+هێشتا هیچ ئاگادارکردنەوەیەک نییە.|No notifications yet.|لا توجد إشعارات بعد.
+پەیام بۆ هەموو کەس|Message to everyone|رسالة للجميع
+ئەمە بۆ هەموو کڕیارەکان دەڕوات، وەک ئاگادارکردنەوە لەسەر مۆبایلەکەیان.|This goes to every customer as a notification on their phone.|تصل هذه إلى كل العملاء كإشعار على هواتفهم.
+ناونیشان|Title|العنوان
+پەیامەکە|Message|الرسالة
+بینێرە بۆ هەموو مۆبایلەکان|Send to all phones|أرسل إلى كل الهواتف
+پەیامەکە نێردرا|Message sent|تم إرسال الرسالة
+پەیامەکە بنووسە.|Write the message.|اكتب الرسالة.
+پارەیەکی نوێ|New payment|دفعة جديدة
+سپۆنسەرێکی نوێ|New sponsor|إعلان جديد
+ئەنجامی ئەمڕۆ بنووسە|Enter today's results|أدخل نتائج اليوم
+ئەنجامی ئەمڕۆ|Today's results|نتائج اليوم
+سپۆنسەرەکەت دەستی پێ کرد|Your sponsor started|بدأ إعلانك
+سپۆنسەرەکەت تەواو بوو|Your sponsor finished|انتهى إعلانك
+ئاگادارکردنەوە لەسەر مۆبایل|Phone notifications|إشعارات الهاتف
+چالاکە لەسەر ئەم مۆبایلە.|On for this phone.|مفعّلة على هذا الهاتف.
+ڕێگەت پێ نەداوە. لە ڕێکخستنەکانی مۆبایلەکەت ئاگادارکردنەوەی Spony بکەرەوە.|They are blocked. Allow Spony notifications in your phone settings.|الإشعارات محظورة. اسمح بإشعارات Spony من إعدادات هاتفك.
+کاتێک پارەکەت دەگات، سپۆنسەرەکەت دەست پێ دەکات یان تەواو دەبێت، ئاگادارت دەکەینەوە.|We tell you when your money arrives and when your sponsor starts or finishes.|نخبرك عند وصول أموالك وعند بدء إعلانك أو انتهائه.
+چالاکی بکە|Turn on|تفعيل
+ئێستا نا|Not now|ليس الآن
+لە iPhone، سەرەتا ئەپەکە بخە سەر شاشەی مۆبایلەکەت:|On iPhone, first add the app to your home screen:|على iPhone، أضف التطبيق أولاً إلى الشاشة الرئيسية:
+لە Safari، دوگمەی Share دابگرە|In Safari, press Share|في Safari، اضغط Share
+«Add to Home Screen» هەڵبژێرە|Choose "Add to Home Screen"|اختر "Add to Home Screen"
+Spony لە شاشەکەتەوە بکەرەوە و لێرە چالاکی بکە|Open Spony from your home screen and turn them on here|افتح Spony من الشاشة الرئيسية وفعّلها هنا
+ئاگادارکردنەوە چالاک بوو|Notifications are on|تم تفعيل الإشعارات
+هەژماری نوێ|New account|حساب جديد
 چوونەژوورەوە|Sign in|تسجيل الدخول
 بچۆ ژوورەوە|Sign in|تسجيل الدخول
 بەخێربێیتەوە|Welcome back|أهلاً بعودتك
