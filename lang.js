@@ -396,6 +396,26 @@ Spony لە شاشەکەتەوە بکەرەوە و لێرە چالاکی بکە|O
 ئەگەر خۆت کۆتاییت پێ هێنا|If you end it yourself|إذا أنهيته بنفسك
 پارەی خەرجنەکراو دەگەڕێتەوە|The unspent money comes back|يعود المبلغ غير المصروف
 پۆستەکەت|Your post|منشورك
+هەژمارەکەم بسڕەوە|Delete my account|احذف حسابي
+هەژمارەکەت بسڕیتەوە؟|Delete your account?|هل تريد حذف حسابك؟
+پارەکەت لەدەست دەچێت|You will lose your money|ستخسر أموالك
+پارەی ناو سپۆنسەرەکانت|Money in your sponsors|الأموال في إعلاناتك
+دوای سڕینەوە، ئەم پارەیە ناگەڕێتەوە.|After deletion, this money does not come back.|بعد الحذف، لن تعود هذه الأموال.
+ناو، ژمارە، سپۆنسەر و نامەکانت دەسڕێنەوە و ناگەڕێنەوە.|Your name, number, sponsors and messages are deleted and cannot be restored.|سيُحذف اسمك ورقمك وإعلاناتك ورسائلك ولا يمكن استعادتها.
+سپۆنسەرە چالاکەکانیشت دەوەستن.|Your running sponsors will stop too.|ستتوقف إعلاناتك النشطة أيضاً.
+بۆ دڵنیابوون، وشەی نهێنیت بنووسە|To confirm, type your password|للتأكيد، اكتب كلمة مرورك
+تێگەیشتم پارەکەم لەدەست دەچێت و ناگەڕێتەوە|I understand that my money will be lost and will not come back|أفهم أن أموالي ستضيع ولن تعود
+نا، بیهێڵەرەوە|No, keep it|لا، احتفظ به
+بەڵێ، هەژمارەکەم بسڕەوە|Yes, delete my account|نعم، احذف حسابي
+سەرەتا نیشانەی «تێگەیشتم» دابنێ.|First tick the "I understand" box.|ضع أولاً علامة على «أفهم».
+وشەی نهێنیت بنووسە.|Type your password.|اكتب كلمة مرورك.
+وشەی نهێنی هەڵەیە.|The password is wrong.|كلمة المرور خاطئة.
+باڵانسەکەت گۆڕاوە. دووبارە سەیری بکە.|Your balance has changed. Please check it again.|تغيّر رصيدك. يرجى مراجعته مرة أخرى.
+هەژماری بەڕێوەبەر لێرەوە ناسڕێتەوە.|The manager account cannot be deleted here.|لا يمكن حذف حساب المدير من هنا.
+هەژمارەکەت سڕایەوە|Your account was deleted|تم حذف حسابك
+هەر کاتێک بتەوێت دەتوانیت هەژمارێکی نوێ بکەیتەوە.|You can open a new account any time you want.|يمكنك فتح حساب جديد في أي وقت.
+هەژماری سڕاوە|Deleted account|حساب محذوف
+سڕاوەتەوە|Deleted|محذوف
 قومار و گرەو|Gambling and betting|قمار ومراهنات
 سیاسی و هەڵبژاردن|Politics and elections|سياسة وانتخابات
 ناوەڕۆکی سێکسی|Sexual content|محتوى جنسي
