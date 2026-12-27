@@ -1,5 +1,6 @@
 // وەرگێڕانی Spony. هەر دێڕێک: کوردی|English|العربية. کوردی سەرچاوەیە و دەبێت ڕێک وەک نووسینی ناو index.html بێت.
-window.LANG=`سپۆنسەرەکەت وەرگیرا|Your sponsor is accepted|تم قبول إعلانك
+window.LANG=`ڕۆژانە|Daily|يومياً
+سپۆنسەرەکەت وەرگیرا|Your sponsor is accepted|تم قبول إعلانك
 پاڵپشتی|Support|الدعم
 دەربارە|About|حول التطبيق
 پاراستنی زانیاری|Privacy Policy|سياسة الخصوصية
