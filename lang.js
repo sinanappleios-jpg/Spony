@@ -48,7 +48,6 @@ window.LANG=`ئەم ژمارانە تەنها هی ئەم سپۆنسەرەن، �
 ئەگەر سپۆنسەرەکەم ڕەت کرایەوە؟|What if my sponsor is rejected?|ماذا لو رُفض إعلاني؟
 هەموو پارەکەت دەگەڕێتەوە بۆ باڵانسەکەت، و هۆکارەکەی دەبینیت.|All your money goes back to your balance, and you see the reason.|يعود كل مالك إلى رصيدك وترى السبب.
 دەتوانم سپۆنسەرەکەم بوەستێنم؟|Can I stop my sponsor?|هل يمكنني إيقاف إعلاني؟
-بەڵێ. لە پەڕەی سپۆنسەرەکە «کۆتایی پێ بهێنە» دابگرە. پارەی خەرجنەکراو دەگەڕێتەوە، بەڵام کرێی Spony ناگەڕێتەوە.|Yes. Press End it on the sponsor's page. The unspent money is returned, but the Spony fee is not.|نعم. اضغط إنهاء في صفحة الإعلان. يعود المبلغ غير المصروف، لكن رسوم Spony لا تعود.
 Spony پۆستی TikTok ـەکەت دەکات بە سپۆنسەر. لینک و کۆدی پۆستەکەت دابنێ، پارە و ڕۆژەکان هەڵبژێرە و ئەنجامەکانی هەر لێرە ببینە.|Spony turns your TikTok post into a sponsored one. Add your post link and code, choose the money and days, and see the results right here.|يحوّل Spony منشورك على TikTok إلى إعلان. أضف رابط المنشور ورمزه، اختر المبلغ والأيام، وشاهد النتائج هنا.
 وەشان|Version|الإصدار
 چۆن کار دەکات؟|How does it work?|كيف يعمل؟
@@ -114,7 +113,6 @@ Spony لە شاشەکەتەوە بکەرەوە و لێرە چالاکی بکە|O
 هۆکارەکە بنووسە.|Write the reason.|اكتب السبب.
 سەرکەوتوو نەبوو. دووبارە هەوڵ بدەرەوە.|That did not work. Try again.|لم ينجح ذلك. حاول مرة أخرى.
 سپۆنسەرەکەت پێش بڵاوبوونەوە دەپشکنرێت.|Your sponsor is reviewed before it runs.|تتم مراجعة إعلانك قبل نشره.
-داوای کۆتاییت نێردراوە. دوای پشکنین، پارەی خەرجنەکراو دەگەڕێتەوە.|Your request to end it was sent. After a check, the unspent money is returned.|تم إرسال طلب الإنهاء. بعد المراجعة يُعاد المبلغ غير المصروف.
 دوایین نوێکردنەوە:|Last update:|آخر تحديث:
 یەکەم ئەنجام بەم زووانە دێت.|The first results are coming soon.|ستصل النتائج الأولى قريباً.
 تەنها تۆ ئەمە دەبینیت.|Only you can see this.|أنت فقط من يرى هذا.
@@ -130,7 +128,6 @@ Spony لە شاشەکەتەوە بکەرەوە و لێرە چالاکی بکە|O
 داوای کۆتایی کردووە|Asked to end|طلب الإنهاء
 خەرجکراو بە دینار|Spent, in dinars|المصروف بالدينار
 ئەنجامەکان پاشەکەوت بکە|Save results|احفظ النتائج
-کۆتایی پێ بهێنە و پارەی ماوە بگەڕێنەوە|End it and return the unspent money|أنهِه وأعد المبلغ المتبقي
 پاشەکەوت بکە|Save|حفظ
 پاشەکەوت کرا|Saved|تم الحفظ
 وشەی نهێنیی کڕیار|Customer password|كلمة مرور العميل
@@ -447,6 +444,13 @@ Spony لە شاشەکەتەوە بکەرەوە و لێرە چالاکی بکە|O
 یان|or|أو
 چالاک|active|نشط
 لایک لە هەر 100 ڤیو|likes per 100 views|إعجاب لكل 100 مشاهدة
+سپۆنسەرەکە وەستێنرا. پارەی خەرجنەکراو دوای نزیکەی 3 کاتژمێر خۆکارانە دەگەڕێتەوە، کاتێک ژمارەی کۆتایی تیکتۆک گەیشت.|The sponsor was stopped. The unspent money returns by itself after about 3 hours, once TikTok's final numbers arrive.|تم إيقاف الإعلان. يعود المبلغ غير المصروف تلقائياً بعد نحو 3 ساعات، عند وصول الأرقام النهائية من TikTok.
+دەوەستێنرێت|Stopping|يتم الإيقاف
+لە TikTok وەستا|Stopped on TikTok|توقف على TikTok
+کڕیارێک سپۆنسەرەکەی وەستاند|A customer stopped a sponsor|أوقف عميل إعلانه
+وەستێنراوە. پارەی ماوە تەنها کاتێک دەگەڕێتەوە بۆ کڕیارەکە کە Ads Manager ژمارەی کۆتایی دووپات کردەوە، نزیکەی 3 کاتژمێر.|Stopped. The unspent money returns to the customer only when Ads Manager confirms the final numbers, in about 3 hours.|تم الإيقاف. لا يعود المبلغ المتبقي إلى العميل إلا بعد أن يؤكد Ads Manager الأرقام النهائية، خلال نحو 3 ساعات.
+بیوەستێنە و پارەی ماوە بگەڕێنەوە|Stop it and return the unspent money|أوقفه وأعد المبلغ المتبقي
+بەڵێ. لە پەڕەی سپۆنسەرەکە «کۆتایی پێ بهێنە» دابگرە. ڕیکلامەکە یەکسەر دەوەستێت، و پارەی خەرجنەکراو دوای نزیکەی 3 کاتژمێر دەگەڕێتەوە. کرێی Spony ناگەڕێتەوە.|Yes. Press End it on the sponsor's page. The ad stops right away, and the unspent money returns after about 3 hours. The Spony fee is not returned.|نعم. اضغط إنهاء في صفحة الإعلان. يتوقف الإعلان فوراً، ويعود المبلغ غير المصروف بعد نحو 3 ساعات. رسوم Spony لا تعود.
 قومار و گرەو|Gambling and betting|قمار ومراهنات
 سیاسی و هەڵبژاردن|Politics and elections|سياسة وانتخابات
 ناوەڕۆکی سێکسی|Sexual content|محتوى جنسي
