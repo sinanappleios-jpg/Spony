@@ -416,6 +416,16 @@ Spony لە شاشەکەتەوە بکەرەوە و لێرە چالاکی بکە|O
 هەر کاتێک بتەوێت دەتوانیت هەژمارێکی نوێ بکەیتەوە.|You can open a new account any time you want.|يمكنك فتح حساب جديد في أي وقت.
 هەژماری سڕاوە|Deleted account|حساب محذوف
 سڕاوەتەوە|Deleted|محذوف
+شت چاوەڕێی تۆن|things are waiting for you|أشياء بانتظارك
+هەموو شتێک تەواوە|Everything is done|كل شيء مكتمل
+لێرە بڕیاریان لەسەر بدە|Decide on them here|اتخذ القرار هنا
+کە شتێکی نوێ هات، ئاگادارت دەکەینەوە|We will notify you when something new arrives|سننبهك عند وصول شيء جديد
+کرێی کۆکراوە|Fees collected|الرسوم المحصلة
+پارەی وەرگیراو|Money received|الأموال المستلمة
+کۆی ڤیو|Total views|إجمالي المشاهدات
+بەشەکانی کۆنترۆڵ|Control sections|أقسام التحكم
+پارە|Money|المال
+زیاتر|More|المزيد
 قومار و گرەو|Gambling and betting|قمار ومراهنات
 سیاسی و هەڵبژاردن|Politics and elections|سياسة وانتخابات
 ناوەڕۆکی سێکسی|Sexual content|محتوى جنسي
