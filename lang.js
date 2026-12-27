@@ -1,5 +1,15 @@
 // وەرگێڕانی Spony. هەر دێڕێک: کوردی|English|العربية. کوردی سەرچاوەیە و دەبێت ڕێک وەک نووسینی ناو index.html بێت.
-window.LANG=`ئەگەر هەڵەیە، نووسینەکە بگۆڕە یان لە پاڵپشتی نامەمان بۆ بنێرە.|If this is a mistake, change the text or message us in Support.|إذا كان هذا خطأ، غيّر النص أو راسلنا من الدعم.
+window.LANG=`لە Placements تەنها TikTok هەڵبژێرە.|In Placements, choose only TikTok.|في Placements اختر TikTok فقط.
+لە Use saved audience، «Kurdistan - Spony» هەڵبژێرە.|In Use saved audience, choose “Kurdistan - Spony”.|في Use saved audience اختر «Kurdistan - Spony».
+Smart interests & behaviors با کوژاوە بێت.|Keep Smart interests & behaviors off.|اترك Smart interests & behaviors مغلقاً.
+تەمەن و ڕەگەز وەک داواکارییەکە دابنێ.|Set age and gender as in the request.|حدد العمر والجنس كما في الطلب.
+خەڵکی کوردستان|Kurdistan audience|جمهور كردستان
+ئەو کەسانەی ڤیدیۆ و هاشتاگی کوردی دەبینن|People who watch Kurdish videos and hashtags|من يشاهدون الفيديوهات والهاشتاغات الكردية
+بۆ هەموو وڵاتەکە، بە کورد و عەرەبەوە|The whole country, Kurds and Arabs|البلد كله، الكرد والعرب
+تیکتۆک لە عێراق هەڵبژاردنی شاری نییە. بۆیە لەوانەیە هەندێک کەسی شوێنی تریش بیبینن.|TikTok has no city choice in Iraq, so some people elsewhere may see it too.|لا يتيح تيك توك اختيار المدن في العراق، لذلك قد يراه بعض الناس في أماكن أخرى.
+بینەران|Audience|الجمهور
+ڕێکخستن لە TikTok|Setup in TikTok|الإعداد في TikTok
+ئەگەر هەڵەیە، نووسینەکە بگۆڕە یان لە پاڵپشتی نامەمان بۆ بنێرە.|If this is a mistake, change the text or message us in Support.|إذا كان هذا خطأ، غيّر النص أو راسلنا من الدعم.
 سپۆنسەرەکەت وەرنەگیرا|Your sponsor was not accepted|لم يُقبل إعلانك
 ڕۆژانە|Daily|يومياً
 سپۆنسەرەکەت وەرگیرا|Your sponsor is accepted|تم قبول إعلانك
