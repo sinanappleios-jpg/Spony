@@ -1,5 +1,6 @@
 // وەرگێڕانی Spony. هەر دێڕێک: کوردی|English|العربية. کوردی سەرچاوەیە و دەبێت ڕێک وەک نووسینی ناو index.html بێت.
-window.LANG=`وەڵامی تیکتۆک|TikTok's answer|رد تيك توك
+window.LANG=`ئەم ژمارانە تەنها هی ئەم سپۆنسەرەن، نەک هی هەموو پۆستەکە.|These numbers come only from this sponsor, not from the whole post.|هذه الأرقام من هذا الإعلان فقط، وليست من المنشور كله.
+وەڵامی تیکتۆک|TikTok's answer|رد تيك توك
 تیکتۆک بە فەرمی قبووڵی کرد|Officially approved by TikTok|وافق عليه تيك توك رسمياً
 تیکتۆک دەیپشکنێت|TikTok is reviewing it|تيك توك يراجعه
 تیکتۆک ڕەتی کردەوە|Rejected by TikTok|رفضه تيك توك
