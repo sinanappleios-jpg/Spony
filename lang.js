@@ -1,9 +1,13 @@
 // وەرگێڕانی Spony. هەر دێڕێک: کوردی|English|العربية. کوردی سەرچاوەیە و دەبێت ڕێک وەک نووسینی ناو index.html بێت.
-window.LANG=`پەیوەستە|Connected|متصل
+window.LANG=`وەڵامی تیکتۆک|TikTok's answer|رد تيك توك
+تیکتۆک بە فەرمی قبووڵی کرد|Officially approved by TikTok|وافق عليه تيك توك رسمياً
+تیکتۆک دەیپشکنێت|TikTok is reviewing it|تيك توك يراجعه
+تیکتۆک ڕەتی کردەوە|Rejected by TikTok|رفضه تيك توك
+نەگەیشتە تیکتۆک|Did not reach TikTok|لم يصل إلى تيك توك
+هێشتا هیچ سپۆنسەرێک نەچووە بۆ تیکتۆک.|No sponsor has gone to TikTok yet.|لم يذهب أي إعلان إلى تيك توك بعد.
+پەیوەستە|Connected|متصل
 پەیوەست نییە|Not connected|غير متصل
 پەیوەستی بکە|Connect|اتصل
-دووبارە پەیوەستی بکە|Connect again|أعد الاتصال
-هەر سپۆنسەرێک قبووڵ بکەیت، ڕاستەوخۆ لە تیکتۆک دەست پێ دەکات.|Every sponsor you accept starts on TikTok right away.|كل إعلان تقبله يبدأ على تيك توك مباشرة.
 یەک جار بە هەژماری TikTok Ads ـەکەت بچۆ ژوورەوە و ڕێگە بدە. پاشان سپۆنسەرەکان خۆیان دەڕۆن.|Sign in once with your TikTok Ads account and allow access. After that, sponsors go by themselves.|سجّل الدخول مرة واحدة بحساب TikTok Ads واسمح بالوصول. بعدها تنطلق الإعلانات وحدها.
 کاتێک TikTok پەیوەست دەکەیت، خۆی دەست پێ دەکات.|It starts by itself once you connect TikTok.|يبدأ وحده عندما تربط تيك توك.
 دوای قبووڵکردن ڕاستەوخۆ لە تیکتۆک بۆ خەڵکی کوردستان دەست پێ دەکات.|Once accepted, it starts on TikTok right away for the Kurdistan audience.|بعد القبول يبدأ على تيك توك مباشرة لجمهور كردستان.
