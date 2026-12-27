@@ -441,6 +441,10 @@ Spony لە شاشەکەتەوە بکەرەوە و لێرە چالاکی بکە|O
 پاشەکەوتی بکە|Save it|احفظها
 ئەو کۆدە بنووسە کە بۆ ئەم ژمارەیەت داناوە.|Type the code you set for this number.|اكتب الرمز الذي وضعته لهذا الرقم.
 لانیکەم 8 پیت یان ژمارە. هەر جارێک بێیتەوە ژوورەوە، داوای دەکەین.|At least 8 letters or numbers. We ask for it each time you sign in.|8 أحرف أو أرقام على الأقل. نطلبه في كل مرة تسجّل فيها الدخول.
+سپۆنسەرەکانت چاوەڕێی تۆن|Your sponsors are waiting for you|إعلاناتك بانتظارك
+تەنها یەک خولەک دەخایەنێت|It takes only a minute|يستغرق دقيقة واحدة فقط
+وشەی نهێنی پیشان بدە|Show the password|أظهر كلمة المرور
+یان|or|أو
 قومار و گرەو|Gambling and betting|قمار ومراهنات
 سیاسی و هەڵبژاردن|Politics and elections|سياسة وانتخابات
 ناوەڕۆکی سێکسی|Sexual content|محتوى جنسي
