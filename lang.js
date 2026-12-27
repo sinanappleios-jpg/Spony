@@ -395,6 +395,7 @@ Spony لە شاشەکەتەوە بکەرەوە و لێرە چالاکی بکە|O
 هەموو پارەکە دەگەڕێتەوە|All the money comes back|يعود المبلغ كاملاً
 ئەگەر خۆت کۆتاییت پێ هێنا|If you end it yourself|إذا أنهيته بنفسك
 پارەی خەرجنەکراو دەگەڕێتەوە|The unspent money comes back|يعود المبلغ غير المصروف
+پۆستەکەت|Your post|منشورك
 قومار و گرەو|Gambling and betting|قمار ومراهنات
 سیاسی و هەڵبژاردن|Politics and elections|سياسة وانتخابات
 ناوەڕۆکی سێکسی|Sexual content|محتوى جنسي
