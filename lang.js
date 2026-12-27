@@ -439,6 +439,8 @@ Spony لە شاشەکەتەوە بکەرەوە و لێرە چالاکی بکە|O
 لە لیستەکەدا|In the list, choose|في القائمة، اختر
 هەڵبژێرە، تا لە مۆبایلەکەت یان iCloud هەڵبگیرێت.|to keep it on your phone or iCloud.|لحفظها على هاتفك أو iCloud.
 پاشەکەوتی بکە|Save it|احفظها
+ئەو کۆدە بنووسە کە بۆ ئەم ژمارەیەت داناوە.|Type the code you set for this number.|اكتب الرمز الذي وضعته لهذا الرقم.
+لانیکەم 8 پیت یان ژمارە. هەر جارێک بێیتەوە ژوورەوە، داوای دەکەین.|At least 8 letters or numbers. We ask for it each time you sign in.|8 أحرف أو أرقام على الأقل. نطلبه في كل مرة تسجّل فيها الدخول.
 قومار و گرەو|Gambling and betting|قمار ومراهنات
 سیاسی و هەڵبژاردن|Politics and elections|سياسة وانتخابات
 ناوەڕۆکی سێکسی|Sexual content|محتوى جنسي
