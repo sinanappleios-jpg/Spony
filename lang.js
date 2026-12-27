@@ -1,8 +1,20 @@
 // وەرگێڕانی Spony. هەر دێڕێک: کوردی|English|العربية. کوردی سەرچاوەیە و دەبێت ڕێک وەک نووسینی ناو index.html بێت.
-window.LANG=`دوای قبووڵکردن، بۆ خەڵکی کوردستان دەچێتە Ads Manager.|After you accept, it goes to Ads Manager for the Kurdistan audience.|بعد القبول ينتقل إلى Ads Manager لجمهور كردستان.
-دوای قبووڵکردن، بۆ هەموو عێراق دەچێتە Ads Manager.|After you accept, it goes to Ads Manager for all of Iraq.|بعد القبول ينتقل إلى Ads Manager لكل العراق.
-پارە خەرج ناکرێت تا لەوێ خۆت دایدەگیرسێنیت.|No money is spent until you turn it on there.|لا يُصرف أي مبلغ حتى تشغّله هناك.
-چاوەڕوانی Ads Manager|Waiting for Ads Manager|بانتظار Ads Manager
+window.LANG=`پەیوەستە|Connected|متصل
+پەیوەست نییە|Not connected|غير متصل
+پەیوەستی بکە|Connect|اتصل
+دووبارە پەیوەستی بکە|Connect again|أعد الاتصال
+هەر سپۆنسەرێک قبووڵ بکەیت، ڕاستەوخۆ لە تیکتۆک دەست پێ دەکات.|Every sponsor you accept starts on TikTok right away.|كل إعلان تقبله يبدأ على تيك توك مباشرة.
+یەک جار بە هەژماری TikTok Ads ـەکەت بچۆ ژوورەوە و ڕێگە بدە. پاشان سپۆنسەرەکان خۆیان دەڕۆن.|Sign in once with your TikTok Ads account and allow access. After that, sponsors go by themselves.|سجّل الدخول مرة واحدة بحساب TikTok Ads واسمح بالوصول. بعدها تنطلق الإعلانات وحدها.
+کاتێک TikTok پەیوەست دەکەیت، خۆی دەست پێ دەکات.|It starts by itself once you connect TikTok.|يبدأ وحده عندما تربط تيك توك.
+دوای قبووڵکردن ڕاستەوخۆ لە تیکتۆک بۆ خەڵکی کوردستان دەست پێ دەکات.|Once accepted, it starts on TikTok right away for the Kurdistan audience.|بعد القبول يبدأ على تيك توك مباشرة لجمهور كردستان.
+دوای قبووڵکردن ڕاستەوخۆ لە تیکتۆک بۆ هەموو عێراق دەست پێ دەکات.|Once accepted, it starts on TikTok right away for all of Iraq.|بعد القبول يبدأ على تيك توك مباشرة لكل العراق.
+پارەی سپۆنسەرەکە لە هەژماری TikTok Ads ـەکەت خەرج دەبێت.|The budget is spent from your TikTok Ads account.|تُصرف الميزانية من حسابك في TikTok Ads.
+چاوەڕوانی TikTok|Waiting for TikTok|بانتظار تيك توك
+خەریکی دروستکردنە|Being created|قيد الإنشاء
+خەریکی وەستانە|Stopping|قيد الإيقاف
+دووبارە هەوڵ بدە|Try again|حاول مرة أخرى
+پەیوەستکردن سەری نەگرت. دووبارە هەوڵ بدەرەوە.|Connecting did not work. Try again.|لم ينجح الاتصال. حاول مرة أخرى.
+دوای قبووڵکردن، بۆ خەڵکی کوردستان دەچێتە Ads Manager.|After you accept, it goes to Ads Manager for the Kurdistan audience.|بعد القبول ينتقل إلى Ads Manager لجمهور كردستان.
 ئامادەیە، لە Ads Manager دایبگیرسێنە|Ready, turn it on in Ads Manager|جاهز، شغّله في Ads Manager
 لە TikTok چالاکە|Live on TikTok|نشط على TikTok
 کێشە لە TikTok|Problem on TikTok|مشكلة في TikTok
