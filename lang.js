@@ -445,6 +445,8 @@ Spony لە شاشەکەتەوە بکەرەوە و لێرە چالاکی بکە|O
 تەنها یەک خولەک دەخایەنێت|It takes only a minute|يستغرق دقيقة واحدة فقط
 وشەی نهێنی پیشان بدە|Show the password|أظهر كلمة المرور
 یان|or|أو
+ڕێژەی لایک|Like rate|نسبة الإعجاب
+چالاک|active|نشط
 قومار و گرەو|Gambling and betting|قمار ومراهنات
 سیاسی و هەڵبژاردن|Politics and elections|سياسة وانتخابات
 ناوەڕۆکی سێکسی|Sexual content|محتوى جنسي
