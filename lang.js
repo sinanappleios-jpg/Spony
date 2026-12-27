@@ -426,6 +426,19 @@ Spony لە شاشەکەتەوە بکەرەوە و لێرە چالاکی بکە|O
 بەشەکانی کۆنترۆڵ|Control sections|أقسام التحكم
 پارە|Money|المال
 زیاتر|More|المزيد
+کۆپی یەدەگ|Backup|نسخة احتياطية
+هەموو شەوێک خۆکارانە کۆپییەک لە هەژمار، پارە، سپۆنسەر و نامەکان هەڵدەگیرێت.|Every night a copy of the accounts, money, sponsors and messages is saved automatically.|كل ليلة تُحفظ تلقائياً نسخة من الحسابات والأموال والإعلانات والرسائل.
+کۆپی خۆکار کار دەکات|Automatic backup is working|النسخ التلقائي يعمل
+کۆپی خۆکار وەستاوە|Automatic backup has stopped|توقف النسخ التلقائي
+کۆپی لە مۆبایلەکەت|Copy on your phone|نسخة على هاتفك
+هێشتا کۆپییەک لە مۆبایلەکەت نییە|No copy on your phone yet|لا توجد نسخة على هاتفك بعد
+هەفتەی جارێک دابگرە|Download one every week|نزّل نسخة كل أسبوع
+کۆپییەک لە مۆبایلەکەم دابنێ|Save a copy on my phone|احفظ نسخة على هاتفي
+فایلەکە ناو و ژمارەی کڕیارەکانی تێدایە. بۆ کەسی مەنێرە.|The file holds customers' names and numbers. Do not send it to anyone.|يحتوي الملف على أسماء العملاء وأرقامهم. لا ترسله إلى أحد.
+کۆپییەکە ئامادەیە|The copy is ready|النسخة جاهزة
+لە لیستەکەدا|In the list, choose|في القائمة، اختر
+هەڵبژێرە، تا لە مۆبایلەکەت یان iCloud هەڵبگیرێت.|to keep it on your phone or iCloud.|لحفظها على هاتفك أو iCloud.
+پاشەکەوتی بکە|Save it|احفظها
 قومار و گرەو|Gambling and betting|قمار ومراهنات
 سیاسی و هەڵبژاردن|Politics and elections|سياسة وانتخابات
 ناوەڕۆکی سێکسی|Sexual content|محتوى جنسي
