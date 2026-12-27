@@ -387,6 +387,14 @@ Spony لە شاشەکەتەوە بکەرەوە و لێرە چالاکی بکە|O
 دەرمان و تەندروستی|Medicine and health|أدوية وصحة
 نۆرینگەی جوانکاری|Beauty clinics|عيادات التجميل
 دارایی و قەرز|Finance and loans|مال وقروض
+تەنها بۆ 18 ساڵ بەرەو سەر|Only for ages 18 and over|لعمر 18 سنة فما فوق فقط
+قبووڵ دەکرێت|Accepted|مقبول
+کاتێک داواکاری دەنێریت|When you send a request|عند إرسال الطلب
+پارەکە تەنها دەگیرێت|The money is only held|يُحجز المبلغ فقط
+ئەگەر ڕەت کرایەوە|If it is rejected|إذا رُفض
+هەموو پارەکە دەگەڕێتەوە|All the money comes back|يعود المبلغ كاملاً
+ئەگەر خۆت کۆتاییت پێ هێنا|If you end it yourself|إذا أنهيته بنفسك
+پارەی خەرجنەکراو دەگەڕێتەوە|The unspent money comes back|يعود المبلغ غير المصروف
 قومار و گرەو|Gambling and betting|قمار ومراهنات
 سیاسی و هەڵبژاردن|Politics and elections|سياسة وانتخابات
 ناوەڕۆکی سێکسی|Sexual content|محتوى جنسي
