@@ -1,13 +1,14 @@
 // وەرگێڕانی Spony. هەر دێڕێک: کوردی|English|العربية. کوردی سەرچاوەیە و دەبێت ڕێک وەک نووسینی ناو index.html بێت.
-window.LANG=`تیکتۆک لە عێراق شار جیا ناکاتەوە. پۆستەکەت پیشانی خەڵکی کوردستان دەدرێت بە گشتی.|TikTok can't separate cities in Iraq. Your post is shown to people across Kurdistan.|لا يفصل تيك توك بين المدن في العراق. يُعرض منشورك على أهل كردستان عموماً.
+window.LANG=`دوای قبووڵکردن، بۆ خەڵکی کوردستان دەچێتە Ads Manager.|After you accept, it goes to Ads Manager for the Kurdistan audience.|بعد القبول ينتقل إلى Ads Manager لجمهور كردستان.
+دوای قبووڵکردن، بۆ هەموو عێراق دەچێتە Ads Manager.|After you accept, it goes to Ads Manager for all of Iraq.|بعد القبول ينتقل إلى Ads Manager لكل العراق.
+پارە خەرج ناکرێت تا لەوێ خۆت دایدەگیرسێنیت.|No money is spent until you turn it on there.|لا يُصرف أي مبلغ حتى تشغّله هناك.
+چاوەڕوانی Ads Manager|Waiting for Ads Manager|بانتظار Ads Manager
+ئامادەیە، لە Ads Manager دایبگیرسێنە|Ready, turn it on in Ads Manager|جاهز، شغّله في Ads Manager
+لە TikTok چالاکە|Live on TikTok|نشط على TikTok
+کێشە لە TikTok|Problem on TikTok|مشكلة في TikTok
+لە TikTok تەواو بوو|Finished on TikTok|انتهى على TikTok
+تیکتۆک لە عێراق شار جیا ناکاتەوە. پۆستەکەت پیشانی خەڵکی کوردستان دەدرێت بە گشتی.|TikTok can't separate cities in Iraq. Your post is shown to people across Kurdistan.|لا يفصل تيك توك بين المدن في العراق. يُعرض منشورك على أهل كردستان عموماً.
 تیکتۆک لە عێراق شار جیا ناکاتەوە. پۆستەکەت پیشانی خەڵکی هەموو عێراق دەدرێت.|TikTok can't separate cities in Iraq. Your post is shown to people across all of Iraq.|لا يفصل تيك توك بين المدن في العراق. يُعرض منشورك على الناس في كل العراق.
-لە TikTok: خەڵکی کوردستان|In TikTok: Kurdistan audience|في TikTok: جمهور كردستان
-لە TikTok: هەموو عێراق|In TikTok: all of Iraq|في TikTok: كل العراق
-لە Use saved audience ئەمە هەڵبژێرە:|In Use saved audience, choose:|في Use saved audience اختر:
-لە Locations تەنها Iraq هەڵبژێرە.|In Locations, choose only Iraq.|في Locations اختر Iraq فقط.
-لە Placements تەنها TikTok هەڵبژێرە.|In Placements, choose only TikTok.|في Placements اختر TikTok فقط.
-Smart interests & behaviors با کوژاوە بێت.|Keep Smart interests & behaviors off.|اترك Smart interests & behaviors مغلقاً.
-تەمەن و ڕەگەز وەک داواکارییەکە دابنێ.|Set age and gender as in the request.|حدد العمر والجنس كما في الطلب.
 ئەگەر هەڵەیە، نووسینەکە بگۆڕە یان لە پاڵپشتی نامەمان بۆ بنێرە.|If this is a mistake, change the text or message us in Support.|إذا كان هذا خطأ، غيّر النص أو راسلنا من الدعم.
 سپۆنسەرەکەت وەرنەگیرا|Your sponsor was not accepted|لم يُقبل إعلانك
 ڕۆژانە|Daily|يومياً
