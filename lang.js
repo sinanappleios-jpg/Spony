@@ -1,5 +1,39 @@
 // وەرگێڕانی Spony. هەر دێڕێک: کوردی|English|العربية. کوردی سەرچاوەیە و دەبێت ڕێک وەک نووسینی ناو index.html بێت.
-window.LANG=`گەیشتن بە خەڵک|Reach|الوصول
+window.LANG=`پاڵپشتی|Support|الدعم
+دەربارە|About|حول التطبيق
+پاراستنی زانیاری|Privacy Policy|سياسة الخصوصية
+بەم زووانە لێرە دادەنرێت.|Coming soon.|قريباً.
+نامەمان بۆ بنێرە|Send us a message|أرسل لنا رسالة
+کێشەیەکت هەیە یان پرسیارێک؟ لێرە بینووسە، وەڵامەکە هەر لێرە دەبینیتەوە.|Have a problem or a question? Write it here and you will see the answer here too.|لديك مشكلة أو سؤال؟ اكتبه هنا وسترى الرد هنا أيضاً.
+نامەکەت|Your message|رسالتك
+بینێرە|Send|إرسال
+پەیوەندی|Contact|اتصل بنا
+تەلەفۆن بکە|Call|اتصال
+پرسیارە باوەکان|Common questions|الأسئلة الشائعة
+چۆن باڵانسەکەم پڕ بکەمەوە؟|How do I add balance?|كيف أشحن رصيدي؟
+لە جزدان، «پڕکردنەوەی باڵانس» دابگرە، بڕەکە هەڵبژێرە و پارەکە بنێرە بۆ ئەو ژمارەیەی پیشانت دەدرێت. دوای پشکنین باڵانسەکەت زیاد دەبێت.|In Wallet, press Add balance, choose the amount and send the money to the number you are shown. Your balance goes up after we check it.|من المحفظة اضغط شحن الرصيد، اختر المبلغ وأرسل المال إلى الرقم الظاهر لك. يزداد رصيدك بعد التحقق.
+کۆدی ڕێپێدان لە کوێیە؟|Where is the authorization code?|أين رمز التفويض؟
+لە TikTok پۆستەکەت بکەرەوە، «...» و پاشان Ad settings دابگرە، Ad authorization چالاک بکە و کۆدەکە کۆپی بکە.|Open your post in TikTok, press "..." and then Ad settings, turn on Ad authorization and copy the code.|افتح منشورك في TikTok، اضغط "..." ثم Ad settings، فعّل Ad authorization وانسخ الرمز.
+ئەگەر سپۆنسەرەکەم ڕەت کرایەوە؟|What if my sponsor is rejected?|ماذا لو رُفض إعلاني؟
+هەموو پارەکەت دەگەڕێتەوە بۆ باڵانسەکەت، و هۆکارەکەی دەبینیت.|All your money goes back to your balance, and you see the reason.|يعود كل مالك إلى رصيدك وترى السبب.
+دەتوانم سپۆنسەرەکەم بوەستێنم؟|Can I stop my sponsor?|هل يمكنني إيقاف إعلاني؟
+بەڵێ. لە پەڕەی سپۆنسەرەکە «کۆتایی پێ بهێنە» دابگرە. پارەی خەرجنەکراو دەگەڕێتەوە، بەڵام کرێی Spony ناگەڕێتەوە.|Yes. Press End it on the sponsor's page. The unspent money is returned, but the Spony fee is not.|نعم. اضغط إنهاء في صفحة الإعلان. يعود المبلغ غير المصروف، لكن رسوم Spony لا تعود.
+Spony پۆستی TikTok ـەکەت دەکات بە سپۆنسەر. لینک و کۆدی پۆستەکەت دابنێ، پارە و ڕۆژەکان هەڵبژێرە و ئەنجامەکانی هەر لێرە ببینە.|Spony turns your TikTok post into a sponsored one. Add your post link and code, choose the money and days, and see the results right here.|يحوّل Spony منشورك على TikTok إلى إعلان. أضف رابط المنشور ورمزه، اختر المبلغ والأيام، وشاهد النتائج هنا.
+وەشان|Version|الإصدار
+چۆن کار دەکات؟|How does it work?|كيف يعمل؟
+باڵانسەکەت بە FIB، Qi Card یان AsiaPay پڕ بکەرەوە|Add balance with FIB, Qi Card or AsiaPay|اشحن رصيدك عبر FIB أو Qi Card أو AsiaPay
+لینک و کۆدی پۆستەکەت بنێرە|Send your post link and code|أرسل رابط منشورك ورمزه
+دوای پشکنین، سپۆنسەرەکەت دەست پێ دەکات و ئەنجامەکان دەبینیت|After a check, your sponsor starts and you see the results|بعد المراجعة يبدأ إعلانك وترى النتائج
+Spony سەر بە TikTok نییە. TikTok نیشانەی بازرگانیی خاوەنەکەیەتی.|Spony is not affiliated with TikTok. TikTok is a trademark of its owner.|لا يتبع Spony لشركة TikTok. علامة TikTok ملك لأصحابها.
+نامەیەکی نوێ|New message|رسالة جديدة
+وەڵامی پاڵپشتی|Support reply|رد الدعم
+نامەی کڕیارەکان|Customer messages|رسائل العملاء
+چاوەڕێی وەڵامە|Waiting for a reply|بانتظار الرد
+وەڵامەکەت|Your reply|ردك
+وەڵام بدەرەوە|Reply|رد
+هێشتا هیچ نامەیەک نییە.|No messages yet.|لا توجد رسائل بعد.
+لە پێشاندانەکەدا نامە نانێردرێت.|Messages are not sent in this preview.|لا تُرسل الرسائل في هذه المعاينة.
+گەیشتن بە خەڵک|Reach|الوصول
 زۆرترین کەس پۆستەکە ببینن|Show it to the most people|يراه أكبر عدد من الناس
 پۆستەکەت وێنەیە. TikTok ئامانجی «ڤیو» بۆ وێنە ڕێگە نادات، بۆیە ئەمانەمان بۆ ئامادە کردوویت کە بۆ وێنە باشترینن.|Your post is photos. TikTok does not allow the views goal for photos, so here are the goals that work best for them.|منشورك صور. لا يسمح TikTok بهدف المشاهدات للصور، لذلك هذه هي الأهداف الأنسب لها.
 ئاگادارکردنەوەکان|Notifications|الإشعارات
