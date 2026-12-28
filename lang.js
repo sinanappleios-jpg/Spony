@@ -449,6 +449,12 @@ Spony لە شاشەکەتەوە بکەرەوە و لێرە چالاکی بکە|O
 وەستێنراوە. پارەی ماوە تەنها کاتێک دەگەڕێتەوە بۆ کڕیارەکە کە Ads Manager ژمارەی کۆتایی دووپات کردەوە، نزیکەی 3 کاتژمێر.|Stopped. The unspent money returns to the customer only when Ads Manager confirms the final numbers, in about 3 hours.|تم الإيقاف. لا يعود المبلغ المتبقي إلى العميل إلا بعد أن يؤكد Ads Manager الأرقام النهائية، خلال نحو 3 ساعات.
 بیوەستێنە و پارەی ماوە بگەڕێنەوە|Stop it and return the unspent money|أوقفه وأعد المبلغ المتبقي
 بەڵێ. لە پەڕەی سپۆنسەرەکە «کۆتایی پێ بهێنە» دابگرە. ڕیکلامەکە یەکسەر دەوەستێت، و پارەی خەرجنەکراو دوای نزیکەی 3 کاتژمێر دەگەڕێتەوە. کرێی Spony ناگەڕێتەوە.|Yes. Press End it on the sponsor's page. The ad stops right away, and the unspent money returns after about 3 hours. The Spony fee is not returned.|نعم. اضغط إنهاء في صفحة الإعلان. يتوقف الإعلان فوراً، ويعود المبلغ غير المصروف بعد نحو 3 ساعات. رسوم Spony لا تعود.
+هەواڵ و پێشنیارەکانی Spony ـیشت بۆ دێت. هەر کاتێک بتەوێت دەتوانیت بیکوژێنیتەوە.|You will also get news and offers from Spony. You can turn this off any time.|ستصلك أيضاً أخبار وعروض Spony. يمكنك إيقافها في أي وقت.
+بیکوژێنەوە|Turn off|إيقاف
+ڕێکخستنەکان بکەرەوە|Open Settings|فتح الإعدادات
+ئاگادارکردنەوە چالاک بکە|Turn on notifications|فعّل الإشعارات
+هەر شتێک ڕوو بدات، یەکسەر دەزانیت|Know the moment something happens|اعرف فور حدوث أي شيء
+داشکاندنی جلی زستانە|Winter clothes sale|تخفيضات ملابس الشتاء
 قومار و گرەو|Gambling and betting|قمار ومراهنات
 سیاسی و هەڵبژاردن|Politics and elections|سياسة وانتخابات
 ناوەڕۆکی سێکسی|Sexual content|محتوى جنسي
