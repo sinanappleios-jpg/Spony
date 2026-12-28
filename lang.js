@@ -137,7 +137,6 @@ Spony لە شاشەکەتەوە بکەرەوە و لێرە چالاکی بکە|O
 بیگۆڕە|Change it|غيّرها
 وشەی نهێنی گۆڕدرا|Password changed|تم تغيير كلمة المرور
 خەرجکراو نابێت لە بودجەکە زیاتر بێت.|Spent cannot be more than the budget.|لا يمكن أن يتجاوز المصروف الميزانية.
-ئەمە هێشتا تاقیکردنەوەیە. تا ئەپەکە بە فەرمی دەکرێتەوە، پارەی ڕاستەقینە مەنێرە.|This is still a test. Do not send real money until the app officially opens.|ما زال هذا اختباراً. لا ترسل أموالاً حقيقية حتى يُفتتح التطبيق رسمياً.
 لەسەر بنەمای سپۆنسەری ڕاستەقینەی کوردستان و عێراق. ئەنجام بەپێی پۆستەکە دەگۆڕێت و بەڵێن نییە.|Based on real sponsors in Kurdistan and Iraq. Results depend on the post and are not a promise.|بناءً على رعايات حقيقية في كردستان والعراق. النتائج تعتمد على المنشور وليست وعداً.
 نرخی TikTok|TikTok price|سعر TikTok
 کرێی Spony بۆ ئەم پۆستە|Spony fee for this post|رسوم Spony لهذا المنشور
@@ -171,7 +170,6 @@ Spony لە شاشەکەتەوە بکەرەوە و لێرە چالاکی بکە|O
 کرێی Spony|Spony fee|رسوم Spony
 بۆ نموونە، کڕیار دەدات:|For example, the customer pays:|مثلاً، يدفع العميل:
 ئەم بڕە بنێرە:|Send this amount:|أرسل هذا المبلغ:
-ئەمە هێشتا تاقیکردنەوەیە. تا داتابەیسەکە ئامادە دەبێت، پارەی ڕاستەقینە مەنێرە.|This is still a test. Do not send real money until the database is ready.|هذه ما زالت نسخة تجريبية. لا ترسل أموالاً حقيقية حتى تجهز قاعدة البيانات.
 کۆنترۆڵ|Control panel|لوحة التحكم
 کۆنترۆڵ بکەرەوە|Open control panel|افتح لوحة التحكم
 تەنها بۆ خاوەنی Spony. کڕیار لە ئەپی تەواوکراودا ئەمە نابینێت.|Only for the owner of Spony. Customers will not see this in the finished app.|لمالك Spony فقط. لن يراها الزبائن في التطبيق النهائي.
