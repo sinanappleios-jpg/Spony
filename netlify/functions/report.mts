@@ -29,6 +29,30 @@ async function recalls(s: any) {
   }));
 }
 
+// The API describes media loosely, so take the largest https image from every entry it returns.
+const BIG = ["full", "high", "hd", "original", "large", "url", "src", "image", "photo", "medium", "thumbnail", "thumb", "small"];
+const isImage = (u: any) => typeof u === "string" && /^https:\/\//.test(u) && !/\.(mp4|webm|mov|m3u8|html?)(\?|$)/i.test(u);
+
+function biggest(x: any): string | null {
+  if (isImage(x)) return x;
+  if (!x || typeof x !== "object" || /video|360/i.test(String(x.type ?? x.kind ?? ""))) return null;
+  const keys = Object.keys(x).filter((k) => !/video|360|link|page/i.test(k));
+  const rank = (k: string) => { const i = BIG.findIndex((b) => k.toLowerCase().includes(b)); return i < 0 ? 99 : i; };
+  for (const k of keys.sort((a, b) => rank(a) - rank(b))) {
+    if (isImage(x[k])) return x[k];
+    if (x[k] && typeof x[k] === "object" && !Array.isArray(x[k])) { const u = biggest(x[k]); if (u) return u; }
+  }
+  return null;
+}
+
+function pictures(v: any): string[] {
+  const m = v.media ?? {};
+  const lists = [m.photos, m.items, m.images, m.full, m.high, v.images, v.photos, m.thumbs, m.thumbnails];
+  const all = lists.filter(Array.isArray).map((l: any[]) => [...new Set(l.map(biggest).filter(Boolean))] as string[]);
+  const most = Math.max(0, ...all.map((l) => l.length));
+  return (all.find((l) => l.length === most) ?? []).slice(0, 60);
+}
+
 function record(v: any) {
   const c = v.condition ?? {};
   return {
@@ -39,10 +63,10 @@ function record(v: any) {
     damage: c.primary_damage ?? v.damage ?? null,
     damage2: c.secondary_damage ?? null,
     miles: v.odometer?.mi ?? null,
-    color: v.color ?? null,
+    color: v.color ?? v.details?.color ?? null,
     title: v.sale_document?.name ?? null,
     price: v.pricing?.sale_price_usd ?? v.pricing?.last_sold_price_usd ?? null,
-    photos: (v.media?.photos ?? []).filter((u: any) => /^https:\/\//.test(u)).slice(0, 60),
+    photos: pictures(v),
   };
 }
 

@@ -1,1 +1,1 @@
-{"name":"vin-pshknin","private":true,"type":"module","devDependencies":{"@netlify/functions":"^5.0.0"}}
+{"name":"vin-pshknin","version":"1.0.2","private":true,"type":"module","devDependencies":{"@netlify/functions":"^5.0.0"}}
