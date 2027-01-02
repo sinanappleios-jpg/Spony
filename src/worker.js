@@ -13,10 +13,10 @@ const hex = (b) => [...new Uint8Array(b)].map((n) => n.toString(16).padStart(2, 
 const sha = async (s) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
 const json = (v, status = 200, more = {}) => Response.json(v, { status, headers: { "cache-control": "no-store", ...HEAD, ...more } });
 const no = (why, status = 400) => json({ why }, status);
-const read = async (req) => {
+const read = async (req, most = 2000) => {
   if (!(req.headers.get("content-type") || "").startsWith("application/json")) return null;
   const t = await req.text();
-  if (t.length > 2000) return null;
+  if (t.length > most) return null;
   try { const v = JSON.parse(t); return v && typeof v === "object" ? v : null; } catch { return null; }
 };
 const get = (db, name) => db.prepare("SELECT value FROM settings WHERE name = ?").bind(name).first("value");
@@ -79,15 +79,53 @@ async function join(db, req) {
   }
   return json({ why: "full" }, 503, OPEN);
 }
+/* Signing in with Google. The phone brings the proof that Google signed for this game; only a hash of Google's number for
+   the person is kept, never the address or a password. One Google account belongs to one player. */
+const GOOGLE = "700918650920-vrihggoc1gjh1dj1npmb0rs4b8hggo28.apps.googleusercontent.com";
+const bytes = (t) => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+const part = (t) => JSON.parse(new TextDecoder().decode(bytes(t)));
+async function googleId(env, token) {
+  try {
+    const [h, p, s] = token.split("."), head = part(h), v = part(p), now = Date.now() / 1e3;
+    if (head.alg !== "RS256" || v.aud !== GOOGLE || !["https://accounts.google.com", "accounts.google.com"].includes(v.iss) || !(v.exp > now) || !(v.iat > now - 900) || !/^\d{5,40}$/.test(v.sub)) return null;
+    const { keys } = await (await fetch(env.GOOGLE_CERTS || "https://www.googleapis.com/oauth2/v3/certs", { cf: { cacheTtl: 3600 } })).json(), jwk = keys.find((k) => k.kid === head.kid);
+    if (!jwk) return null;
+    const key = await crypto.subtle.importKey("jwk", { kty: "RSA", n: jwk.n, e: jwk.e }, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    return (await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, bytes(s), new TextEncoder().encode(h + "." + p))) ? await sha("google:" + v.sub) : null;
+  } catch (e) { console.error(e); return null; }
+}
+const mine = async (db, b) => /^\d{5}$/.test(b.id) && /^[0-9a-f]{64}$/.test(b.key) && !!(await db.prepare("SELECT 1 AS y FROM players WHERE id = ? AND key = ?").bind(b.id, await sha(b.key)).first());
+async function signIn(db, req, env) {
+  const say = (v, n = 200) => json(v, n, OPEN), b = await read(req, 6000);
+  if (!b || typeof b.token !== "string") return say({ why: "bad" }, 400);
+  if (await tooMany(db, req, "sign", 20)) return say({ why: "many" }, 429);
+  const who = await googleId(env, b.token);
+  if (!who) return say({ why: "token" }, 401);
+  const here = await mine(db, b), had = await db.prepare("SELECT p.id, p.name, p.save FROM links l JOIN players p ON p.id = l.player WHERE l.who = ?").bind(who).first();
+  if (had) {
+    if (here && had.id === b.id) return say({ state: "linked", id: had.id });
+    let coins = null; try { coins = JSON.parse(had.save).coins; } catch { }
+    /* Another player stands behind this Google account: the phone asks the person first. */
+    if (!b.take) return say({ state: "found", id: had.id, name: had.name, coins });
+    const key = hex(crypto.getRandomValues(new Uint8Array(32)));
+    await db.prepare("UPDATE players SET key = ? WHERE id = ?").bind(await sha(key), had.id).run();
+    return say({ state: "back", id: had.id, key, name: had.name, save: had.save });
+  }
+  if (!here) return say({ state: "new" });
+  const r = await db.prepare("INSERT INTO links (who, player, at) VALUES (?,?,?) ON CONFLICT DO NOTHING").bind(who, b.id, Date.now()).run();
+  return r.meta.changes ? say({ state: "linked", id: b.id }) : say({ why: "other" }, 409);
+}
 /* `done` are the orders the phone has already put in the purse. An order that was handed out stays listed until then, so a
    dropped line loses nothing; the phone remembers each key, so nothing is counted twice. */
 async function claim(db, req) {
-  const b = await read(req);
+  const b = await read(req, 24000);
   if (!b || !/^\d{5}$/.test(b.id) || !/^[0-9a-f]{64}$/.test(b.key)) return json({ why: "bad" }, 400, OPEN);
   const p = await db.prepare("SELECT name FROM players WHERE id = ? AND key = ?").bind(b.id, await sha(b.key)).first();
   if (!p) return json({ why: "player" }, 403, OPEN);
   const done = Array.isArray(b.done) ? b.done.filter((k) => /^[0-9a-f]{32}$/.test(k)).slice(0, 20) : [], now = Date.now(), name = nameOf(b.name), all = [];
   if (name && name !== p.name) all.push(db.prepare("UPDATE players SET name = ? WHERE id = ?").bind(name, b.id));
+  /* The game as it stands, for the day the person signs in on another phone. */
+  if (typeof b.save === "string" && b.save.length < 20000) all.push(db.prepare("UPDATE players SET save = ? WHERE id = ? AND EXISTS (SELECT 1 FROM links WHERE player = ?)").bind(b.save, b.id, b.id));
   for (const k of done) all.push(db.prepare("UPDATE orders SET got = ? WHERE key = ? AND player = ? AND given IS NOT NULL AND got IS NULL").bind(now, k, b.id));
   all.push(db.prepare("UPDATE orders SET given = ? WHERE key IN (SELECT key FROM orders WHERE player = ? AND state = 'ok' AND given IS NULL LIMIT 20)").bind(now, b.id));
   all.push(db.prepare("SELECT key, coins FROM orders WHERE player = ? AND given IS NOT NULL AND got IS NULL LIMIT 20").bind(b.id));
@@ -144,9 +182,9 @@ export default {
         if (path === "/api/orders" && POST) return await order(db, req);
         if (path === "/api/login" && POST) return await login(db, req);
         if (path === "/api/admin" && (GET || POST)) return await admin(db, req);
-        if (path === "/api/player" || path === "/api/claim") {
+        if (["/api/player", "/api/claim", "/api/signin"].includes(path)) {
           if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...OPEN, "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type", "access-control-max-age": "86400" } });
-          if (POST) return path === "/api/player" ? await join(db, req) : await claim(db, req);
+          if (POST) return path === "/api/player" ? await join(db, req) : path === "/api/signin" ? await signIn(db, req, env) : await claim(db, req);
         }
         const who = /^\/api\/player\/(\d{5})$/.exec(path)?.[1];
         if (who && GET) {
