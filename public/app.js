@@ -71,10 +71,10 @@ $("more").onclick=()=>{clearInterval(timer);order=null;keep.set(null);$("sent").
 
 /* The owner's side, at /admin. The server asks for the password. */
 const NAME=Object.fromEntries(WAYS.map(w=>[w.id,w.name]));
-function office(rows){
+function office(rows,sum){
   rows.sort((a,b)=>(a.state!=="wait")-(b.state!=="wait")||b.at-a.at);
-  const w=rows.filter(r=>r.state==="wait"),k=rows.filter(r=>r.state==="ok");
-  $("tot").textContent="";for(const [n,t] of [[w.length,"چاوەڕێن"],[fmt(k.reduce((s,r)=>s+(+r.iqd||0),0)),"دینار گەیشتووە"]]){const d=el("div");d.append(el("b","num",n)," "+t);$("tot").append(d)}
+  const w=rows.filter(r=>r.state==="wait");
+  $("tot").textContent="";for(const [n,t] of [[w.length,"چاوەڕێن"],[fmt(sum),"دینار گەیشتووە"]]){const d=el("div");d.append(el("b","num",n)," "+t);$("tot").append(d)}
   const L=$("list");L.textContent="";if(!rows.length)L.append(el("p","none","هێشتا کەس کۆینی نەکڕیوە. کە یەکێک پارەی نارد، لێرە دەردەکەوێت."));
   for(const r of rows){const o=el("div","ord"),a=el("div"),b=el("div"),x=el("div","act");
     const h=el("b");h.append(el("bdi","num",fmt(r.iqd))," دینار");a.append(h,el("br"));
@@ -89,15 +89,18 @@ function office(rows){
 let last="";
 async function load(){
   try{const v=await call("admin"),now=JSON.stringify(v);$("lock").hidden=true;$("book").hidden=false;if(now===last)return;last=now;
-    office(v.rows);$("sell").setAttribute("aria-checked",v.open);$("selltext").textContent=v.open?"فرۆشگا کراوەیە":"فرۆشگا داخراوە"}
+    office(v.rows,v.sum);$("sell").setAttribute("aria-checked",v.open);$("selltext").textContent=v.open?"فرۆشگا کراوەیە":"فرۆشگا داخراوە"}
   catch(x){if(x.why==="login"){last="";$("lock").hidden=false;$("book").hidden=true}}
 }
 $("sell").onclick=async()=>{$("sell").disabled=true;try{await call("admin",{do:"open",open:$("sell").getAttribute("aria-checked")!=="true"});await load()}catch{}$("sell").disabled=false};
 $("out").onclick=async()=>{try{await call("admin",{do:"logout"})}catch{}load()};
 $("first").onclick=()=>{$("codebox").hidden=!$("codebox").hidden;$("pass").autocomplete=$("codebox").hidden?"current-password":"new-password";$("enter").textContent=$("codebox").hidden?"چوونە ژوورەوە":"دانانی وشەی نهێنی"};
 const LOCK={wrong:"وشەی نهێنی هەڵەیە.",short:"وشەی نهێنی دەبێت لانیکەم 8 پیت یان ژمارە بێت.",code:"کۆدەکە هەڵەیە.",used:"وشەی نهێنی پێشتر دانراوە. بەبێ کۆد بچۆ ژوورەوە.",none:"هێشتا وشەی نهێنی دانەنراوە. «یەکەم جار» دابگرە.",many:"زۆر جار هەوڵت دا. خولەکێک بوەستە."};
+/* The password itself never leaves the phone: only a key made from it does. */
+const keyOf=async p=>{const t=new TextEncoder(),k=await crypto.subtle.importKey("raw",t.encode(p),"PBKDF2",false,["deriveBits"]);
+  return [...new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:t.encode("onyxpool.shop/owner"),iterations:600000},k,256))].map(n=>n.toString(16).padStart(2,"0")).join("")};
 $("lock").onsubmit=async e=>{e.preventDefault();$("e4").hidden=true;$("enter").disabled=true;
-  try{await call("login",{password:$("pass").value,...($("codebox").hidden?{}:{code:$("code").value||"-"})});$("lock").reset();$("codebox").hidden=true;await load()}
+  try{if($("pass").value.length<8)throw{why:$("codebox").hidden?"wrong":"short"};await call("login",{pass:await keyOf($("pass").value),...($("codebox").hidden?{}:{code:$("code").value||"-"})});$("lock").reset();$("codebox").hidden=true;await load()}
   catch(x){$("e4").textContent=LOCK[x.why]||"پەیوەندی نەکرا. دووبارە هەوڵ بدەرەوە.";$("e4").hidden=false}$("enter").disabled=false};
 
 draw();digitsIn();

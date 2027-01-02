@@ -1,1 +1,1 @@
-{"name":"onyxpool-shop","private":true,"type":"module","dependencies":{"@netlify/blobs":"11.1.15"}}
+{"name":"onyxpool","private":true,"type":"module","devDependencies":{"wrangler":"^4.177.0"}}
