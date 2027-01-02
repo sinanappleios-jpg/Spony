@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ONYX Pool | کۆین</title>
+<meta name="description" content="کۆین بۆ یاری بلیاردی ONYX Pool. بە FIB و کی کارد و ئاسیا پەی.">
+<meta name="theme-color" content="#070203"><link rel="icon" href="hat.webp">
+<meta property="og:title" content="ONYX Pool"><meta property="og:description" content="کۆین بۆ یاری بلیاردی ONYX"><meta property="og:image" content="https://onyxpool.shop/onyx.webp">
+<style>
+@font-face{font-family:Kufi;src:url(kufi.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Lex;src:url(lexend-latin-600-normal.woff2) format("woff2");font-weight:600;unicode-range:U+20-7E}
+:root{color-scheme:dark;--bg:#070203;--wine:#2a070b;--red:#d3141c;--cream:#f8ead2;--dim:#c3a79b;--gold:#ffc64a;--line:#5b2024}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--cream);font:500 16px/1.65 Lex,Kufi,Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,p,fieldset,legend{margin:0;padding:0;border:0}
+h2,legend{font-size:20px;font-weight:700;line-height:1.5}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.num{direction:ltr;unicode-bidi:isolate;font-weight:600}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+.stage{position:relative;overflow:hidden;padding-bottom:26px;padding-top:env(safe-area-inset-top);background:radial-gradient(90% 46% at 50% 66%,#6d0a10 0,#2b0508 48%,transparent 100%)}
+.scene{position:relative;height:min(78vw,46svh);min-height:270px;max-height:620px}
+.scene>*{position:absolute}
+.smoke{inset:0 -12% 32%;width:124%;height:68%;object-fit:cover;opacity:.75;-webkit-mask:linear-gradient(transparent,#000 35%,#000 80%,transparent);mask:linear-gradient(transparent,#000 35%,#000 80%,transparent);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+.word{left:50%;top:14%;height:53%;max-width:90%;object-fit:contain;object-position:bottom;transform:translateX(-50%)}
+.word.mir{top:67%;transform:translateX(-50%) scaleY(-1);opacity:.22;filter:blur(5px);-webkit-mask:linear-gradient(transparent 35%,#000);mask:linear-gradient(transparent 35%,#000)}
+.shore{left:0;right:0;top:67%;height:2px;background:linear-gradient(90deg,transparent,#ff4a3d 30%,#ffb29c 50%,#ff4a3d 70%,transparent);box-shadow:0 0 22px 4px #e0201a99}
+#piles{inset:0}.pile{position:absolute;left:50%;bottom:-7%;height:92%;aspect-ratio:10/9;transform:translate(-50%,0);transition:opacity .28s,transform .5s cubic-bezier(.2,1.25,.4,1)}
+.pile.off{opacity:0;transform:translate(-50%,-26px) scale(.94);transition-duration:.18s}
+.says{position:relative;text-align:center;padding:0 16px 18px}
+h1{font-size:17px;font-weight:500;color:var(--dim)}
+.sum{font-size:clamp(44px,13vw,64px);font-weight:600;line-height:1.1;color:var(--gold);display:block}
+.deal{display:flex;justify-content:center;align-items:center;gap:4px 12px;margin-top:6px;min-height:32px}
+.deal s{color:var(--dim)}.deal b{font-size:20px}.deal em{font-style:normal;font-weight:700;font-size:14px;padding:1px 12px;border-radius:14px;background:var(--gold);color:#241002}
+.packs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 16px;max-width:560px;margin:auto}
+.packs button{position:relative;display:grid;justify-items:center;gap:2px;padding:12px 4px 10px;border-radius:16px;background:#16060a;box-shadow:inset 0 0 0 1px var(--line);transition:background .2s}
+.packs img{height:58px;margin-top:10px;max-width:86%;object-fit:contain;margin-bottom:6px}
+.packs i{position:absolute;top:0;left:0;font-style:normal;font-size:13px;line-height:1;padding:6px 8px;border-radius:16px 0 10px 0;background:var(--gold);color:#241002}
+.packs b{font-size:19px;line-height:1.3}
+.packs span{font-size:14px;color:var(--dim)}
+.packs [aria-checked=true]{background:var(--red);box-shadow:inset 0 1px 0 #ff8a7c,0 8px 30px #d3141c66}
+.packs [aria-checked=true] span{color:#fff}
+.desk{position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top));left:14px;min-height:44px;padding:0 16px;border-radius:22px;background:#12050ae6;box-shadow:inset 0 0 0 1px var(--line);font-size:14px}
+.desk i{font-style:normal;color:var(--gold)}
+</style>
+<main id="shop">
+<section class="stage" aria-label="پاکێجی کۆین">
+  <div class="scene" aria-hidden="true">
+    <img class="smoke" src="smoke.webp" alt="">
+    <img class="word" src="onyx.webp" alt=""><img class="word mir" src="onyx.webp" alt="">
+    <div class="shore"></div>
+    <div id="piles"></div>
+  </div>
+  <div class="says"><h1>کۆین بۆ یاری ONYX</h1><span class="sum num" id="sum" aria-live="polite">10,000</span><p class="deal"><s id="was"></s><b id="now"></b><em id="cut"></em></p></div>
+  <div class="packs" id="packs" role="radiogroup" aria-label="چەند کۆین؟"></div>
+</section>
+
+<style>
+form,.sent{width:100%;max-width:560px;margin:auto;padding:22px 16px calc(40px + env(safe-area-inset-bottom));display:grid;gap:34px}
+.hint{color:var(--dim);font-size:14.5px}
+.card{position:relative;direction:ltr;aspect-ratio:1.62;margin-top:16px;border-radius:24px;overflow:hidden;background:repeating-linear-gradient(91deg,#fff0 0 2px,#ffffff09 2px 3px,#0000 3px 5px),linear-gradient(118deg,#1b1719 0%,#3b3337 26%,#151113 47%,#2c2528 72%,#0c090a 100%);box-shadow:inset 0 0 0 1px #6b5a55,inset 0 1px 0 1px #d8c2b255,0 26px 50px -14px #d3141c70,0 8px 20px #000}
+.card::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,#ffe9c84d 50%,transparent 58%);transform:translateX(-70%);pointer-events:none}
+.card.full::after{transform:translateX(70%);transition:transform .9s ease-out}
+.card .logo{position:absolute;left:6.5%;top:9%;height:21%}
+.card .hat{position:absolute;right:5%;top:5%;height:38%}
+.card p{position:absolute;right:7%;bottom:7%;font-size:14.5px;color:#d9c0a8}
+.card .lvl{right:auto;left:7%;direction:rtl}
+.slots{position:absolute;inset:47% 6.5% auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3%}
+.slots span{height:clamp(54px,16vw,78px);border-radius:12px;display:grid;place-items:center;background:#080506;box-shadow:inset 0 3px 7px #000,0 1px 0 #ffffff2e;font-size:clamp(34px,10.5vw,50px);font-weight:600;line-height:1}
+.slots b{background:linear-gradient(#fff0c2,#ffc64a 45%,#b8730f 62%,#ffd980);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #000);animation:press .26s ease-out}
+.slots span:not(:has(b))::after{content:"";width:34%;height:3px;border-radius:2px;background:#6d5347}
+.card:focus-within .next{box-shadow:inset 0 0 0 2px var(--gold),inset 0 3px 7px #000}
+.card:focus-within .next::after{background:var(--gold)!important;animation:blink 1s steps(2) infinite}
+@keyframes press{from{transform:scale(1.7);opacity:0}}@keyframes blink{50%{opacity:.15}}
+.card input{position:absolute;inset:0;z-index:2;width:100%;height:100%;opacity:0;font-size:16px;cursor:text}
+.ways{display:grid;gap:8px;margin-top:14px}
+.ways label{position:relative;display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:16px;background:#16060a;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
+.ways input{position:absolute;opacity:0}
+.ways label:has(:checked){background:#3a0a10;box-shadow:inset 0 0 0 2px var(--red)}
+.ways label:has(:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
+.ways em{flex:none;width:62px;height:42px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:17px}
+.ways strong{font-weight:700;flex:1}
+.ways u{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px #8d5a55}
+.ways :checked~u{box-shadow:inset 0 0 0 7px var(--red);background:#fff}
+.pay{margin-top:10px;border-radius:20px;background:var(--cream);color:#1d0a08;padding:6px 18px 16px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #d9c3a6}
+.row div{flex:1}
+.row span{display:block;font-size:14px;color:#6b4a3d}
+.row b{font-size:25px;line-height:1.3;white-space:nowrap}
+.copy{flex:none;min-height:44px;padding:0 18px;border-radius:22px;background:#1d0a08;color:var(--cream);font-weight:600;font-size:15px}
+.copy.ok{background:#17683b;color:#fff}
+.pay p{padding-top:12px;font-size:15px}
+.field{width:100%;height:58px;margin-top:14px;padding:0 18px;border-radius:16px;border:0;background:#16060a;box-shadow:inset 0 0 0 1px var(--line);direction:ltr;text-align:center;font-size:22px;font-weight:600;letter-spacing:.04em}
+.field::placeholder{color:#7a564f}
+.go{width:100%;min-height:62px;border-radius:20px;background:linear-gradient(#ee2c2b,#b90d15);box-shadow:inset 0 1px 0 #ff9486,0 12px 36px #d3141c55;color:#fff;font-weight:700;font-size:20px}
+.go:disabled{opacity:.6;cursor:default}
+.bad{color:#ffb3a3;font-size:15px;margin-top:8px}
+.end{display:grid;gap:14px}
+.small{font-size:14px;color:var(--dim);text-align:center}
+.small a{color:var(--cream)}
+.slip .row span{text-align:right}.sent{text-align:center;justify-items:center;gap:16px}
+.sent img{width:150px}
+.sent h2{font-size:26px}
+.slip{width:100%;border-radius:20px;background:var(--cream);color:#1d0a08;padding:4px 18px}
+.slip .row:last-child{border:0}.slip .row span{flex:1;font-size:15px}.slip .row b{font-size:19px}
+.more{min-height:48px;padding:0 24px;border-radius:24px;box-shadow:inset 0 0 0 1px #8d5a55;font-weight:600}
+@media(min-width:900px){
+ #shop{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:100vh}
+ .stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}
+ .scene{height:44vh;min-height:250px;max-height:none}.says{padding-bottom:12px}
+ .packs{width:100%;margin:0 auto}.slots span{height:76px;font-size:48px}
+ form,.sent{padding-block:56px}
+}
+</style>
+<section class="sent" id="closed" hidden><img src="hat.webp" alt=""><div><h2>فرۆشگاکە بەم زووانە دەکرێتەوە</h2><p class="hint">ئێستا کۆین نافرۆشرێت. تکایە پارە مەنێرە.</p></div></section>
+<form id="form" novalidate hidden>
+  <section>
+    <h2><label for="pid">ئایدییەکەت لە یارییەکە</label></h2>
+    <p class="hint">٥ ژمارەیە و لەناو یارییەکە لە بەشی «هەژمار» نووسراوە.</p>
+    <div class="card" id="card"><img class="logo" src="onyx.webp" alt=""><img class="hat" src="hat.webp" alt="">
+      <div class="slots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="lvl" id="tip">ژمارەکە لێرە بنووسە</p><p>ئایدی</p>
+      <input id="pid" inputmode="numeric" autocomplete="off" aria-describedby="e1"></div>
+    <p class="bad" id="e1" role="alert" hidden>هەر ٥ ژمارەکەی ئایدییەکەت بنووسە.</p>
+  </section>
+  <fieldset>
+    <legend>پارەکە بە چی دەنێریت؟</legend>
+    <div class="ways" id="ways"></div>
+    <div class="pay">
+      <div class="row"><div><span>ئەم بڕە بنێرە</span><b><bdi class="num" id="iqd"></bdi> دینار</b></div><button type="button" class="copy" data-copy="iqd">کۆپی</button></div>
+      <div class="row"><div><span>بۆ ئەم ژمارەیە</span><b class="num" id="tel" style="display:block;text-align:right"></b></div><button type="button" class="copy" data-copy="tel">کۆپی</button></div>
+      <p id="how"></p>
+    </div>
+  </fieldset>
+  <section>
+    <h2><label for="from">ژمارەی ئەو کەسەی پارەکەی نارد</label></h2>
+    <p class="hint">بەم ژمارەیە پارەکەت دەدۆزینەوە.</p>
+    <input class="field" id="from" inputmode="tel" autocomplete="tel" placeholder="07xx xxx xxxx" aria-describedby="e2">
+    <p class="bad" id="e2" role="alert" hidden>ژمارەکە دەبێت ١١ ژمارە بێت و بە 07 دەست پێ بکات.</p>
+  </section>
+  <div class="end">
+    <button class="go" id="go">پارەکەم نارد</button>
+    <p class="bad" id="e3" role="alert" hidden style="text-align:center;margin:0"></p>
+    <p class="small">کۆین تەنها بۆ یاریکردنە و نابێتەوە بە پارە.<br>پرسیارێکت هەیە؟ <a class="num" href="tel:+9647751522225">0775 152 2225</a></p>
+  </div>
+</form>
+<section class="sent" id="sent" hidden tabindex="-1">
+  <img src="hat.webp" alt="">
+  <div><h2 id="st"></h2><p class="hint" id="sd"></p></div>
+  <div class="slip" id="slip"></div>
+  <button class="more" id="more">کۆینی تر بکڕە</button>
+</section>
+</main>
+
+<style>
+#office{max-width:900px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.top h2{font-size:28px}
+.tot{display:flex;flex-wrap:wrap;gap:6px 26px;color:var(--dim);margin-bottom:20px}
+.tot b{color:var(--gold);font-size:22px}
+.ord{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:16px 0;border-top:1px solid var(--line)}
+.ord b{font-size:20px}.ord span{color:var(--dim);font-size:14.5px}
+.ord .act{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}
+.act button{flex:1;min-height:48px;border-radius:14px;font-weight:600;box-shadow:inset 0 0 0 1px #8d5a55}
+.act .yes{background:#17683b;box-shadow:none;color:#fff}
+.ord .ok{color:#7fe0a4}.ord .no{color:#ffb3a3}
+#lock{max-width:420px;gap:20px;padding-top:12vh}#lock .field{margin-top:8px}
+.sell{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:0 18px;margin:14px 0 20px;border-radius:18px;background:#16060a;box-shadow:inset 0 0 0 1px var(--line)}
+.sell i{width:58px;height:34px;border-radius:17px;background:#4a2a28;position:relative;transition:background .2s}.sell i::after{content:"";position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
+.sell[aria-checked=true] i{background:#1f9a55}.sell[aria-checked=true] i::after{transform:translateX(-24px)}
+.none{padding:50px 0;text-align:center;color:var(--dim)}
+@media(min-width:900px){.ord .act{justify-content:flex-end}.act button{flex:0 1 190px}}
+</style>
+<main id="office" hidden>
+  <form id="lock" hidden>
+    <h2>بەڕێوەبردنی فرۆشگا</h2>
+    <div id="codebox" hidden><label for="code">کۆدی یەکەم جار</label><input class="field" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+    <div><label for="pass">وشەی نهێنی</label><input class="field" id="pass" type="password" autocomplete="current-password"></div>
+    <p class="bad" id="e4" role="alert" hidden></p>
+    <button class="go" id="enter">چوونە ژوورەوە</button>
+    <button type="button" class="more" id="first">یەکەم جار</button>
+  </form>
+  <div id="book" hidden>
+    <div class="top"><h2>داواکارییەکان</h2><button class="more" id="out">دەرچوون</button></div>
+    <button class="sell" id="sell" role="switch" aria-checked="false"><b id="selltext"></b><i></i></button>
+    <div class="tot" id="tot"></div><div id="list"></div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body></html>
