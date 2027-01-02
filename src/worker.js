@@ -63,6 +63,37 @@ async function login(db, req) {
   return (await sha(owner)) === (await sha(kept)) ? session(db) : no("wrong", 401);
 }
 
+/* Players. A phone asks for its number once and keeps the secret key; only that phone can collect the coins. */
+const OPEN = { "access-control-allow-origin": "*" };
+const nameOf = (v) => (typeof v === "string" ? v.replace(/[\p{C}<>]/gu, "").trim().slice(0, 20) : "");
+const draw = () => String(10000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 90000));
+async function join(db, req) {
+  const b = await read(req);
+  if (!b) return json({ why: "bad" }, 400, OPEN);
+  if (await tooMany(db, req, "join", 20)) return json({ why: "many" }, 429, OPEN);
+  const key = hex(crypto.getRandomValues(new Uint8Array(32))), hash = await sha(key), name = nameOf(b.name);
+  let id = /^[1-9]\d{4}$/.test(b.id) ? String(b.id) : draw();
+  for (let i = 0; i < 25; i++, id = draw()) {
+    const r = await db.prepare("INSERT INTO players (id, key, name, at) VALUES (?,?,?,?) ON CONFLICT DO NOTHING").bind(id, hash, name, Date.now()).run();
+    if (r.meta.changes) return json({ id, key }, 200, OPEN);
+  }
+  return json({ why: "full" }, 503, OPEN);
+}
+/* `done` are the orders the phone has already put in the purse. An order that was handed out stays listed until then, so a
+   dropped line loses nothing; the phone remembers each key, so nothing is counted twice. */
+async function claim(db, req) {
+  const b = await read(req);
+  if (!b || !/^\d{5}$/.test(b.id) || !/^[0-9a-f]{64}$/.test(b.key)) return json({ why: "bad" }, 400, OPEN);
+  const p = await db.prepare("SELECT name FROM players WHERE id = ? AND key = ?").bind(b.id, await sha(b.key)).first();
+  if (!p) return json({ why: "player" }, 403, OPEN);
+  const done = Array.isArray(b.done) ? b.done.filter((k) => /^[0-9a-f]{32}$/.test(k)).slice(0, 20) : [], now = Date.now(), name = nameOf(b.name), all = [];
+  if (name && name !== p.name) all.push(db.prepare("UPDATE players SET name = ? WHERE id = ?").bind(name, b.id));
+  for (const k of done) all.push(db.prepare("UPDATE orders SET got = ? WHERE key = ? AND player = ? AND given IS NOT NULL AND got IS NULL").bind(now, k, b.id));
+  all.push(db.prepare("UPDATE orders SET given = ? WHERE key IN (SELECT key FROM orders WHERE player = ? AND state = 'ok' AND given IS NULL LIMIT 20)").bind(now, b.id));
+  all.push(db.prepare("SELECT key, coins FROM orders WHERE player = ? AND given IS NOT NULL AND got IS NULL LIMIT 20").bind(b.id));
+  return json({ coins: (await db.batch(all)).at(-1).results }, 200, OPEN);
+}
+
 async function order(db, req) {
   const b = await read(req);
   if (!b) return no("bad");
@@ -71,6 +102,7 @@ async function order(db, req) {
   if (b.iqd !== iqd) return no("price", 409);
   if (!(await isOpen(db))) return no("closed", 403);
   if (await tooMany(db, req, "order", 6)) return no("many", 429);
+  if (!(await db.prepare("SELECT 1 AS y FROM players WHERE id = ?").bind(b.player).first())) return no("player", 404);
   const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const code = [...crypto.getRandomValues(new Uint8Array(5))].map((n) => abc[n % 32]).join("");
   /* The same press sent twice, as on a weak line, stays one order. */
@@ -82,7 +114,7 @@ async function order(db, req) {
 async function admin(db, req) {
   if (!(await signedIn(db, req))) return no("login", 401);
   if (req.method === "GET") {
-    const { results } = await db.prepare('SELECT key, code, player, coins, iqd, way, sender AS "from", at, state FROM orders ORDER BY state = \'wait\' DESC, at DESC LIMIT 300').all();
+    const { results } = await db.prepare('SELECT key, code, player, coins, iqd, way, sender AS "from", at, state, given, got, (SELECT name FROM players WHERE id = player) AS name FROM orders ORDER BY state = \'wait\' DESC, at DESC LIMIT 300').all();
     const sum = await db.prepare("SELECT coalesce(sum(iqd), 0) AS n FROM orders WHERE state = 'ok'").first("n");
     return json({ open: await isOpen(db), sum, rows: results });
   }
@@ -96,8 +128,9 @@ async function admin(db, req) {
     return json({ open: b.open });
   }
   if (b?.do === "mark" && ["wait", "ok", "no"].includes(b.state) && typeof b.key === "string") {
-    const r = await db.prepare("UPDATE orders SET state = ?, seen = ? WHERE key = ?").bind(b.state, Date.now(), b.key).run();
-    return r.meta.changes ? json({ ok: true }) : no("none", 404);
+    const r = await db.prepare("UPDATE orders SET state = ?, seen = ? WHERE key = ? AND given IS NULL").bind(b.state, Date.now(), b.key).run();
+    /* Coins that are already in the game cannot be called back. */
+    return r.meta.changes ? json({ ok: true }) : no("given", 409);
   }
   return no("bad");
 }
@@ -111,9 +144,19 @@ export default {
         if (path === "/api/orders" && POST) return await order(db, req);
         if (path === "/api/login" && POST) return await login(db, req);
         if (path === "/api/admin" && (GET || POST)) return await admin(db, req);
+        if (path === "/api/player" || path === "/api/claim") {
+          if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...OPEN, "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type", "access-control-max-age": "86400" } });
+          if (POST) return path === "/api/player" ? await join(db, req) : await claim(db, req);
+        }
+        const who = /^\/api\/player\/(\d{5})$/.exec(path)?.[1];
+        if (who && GET) {
+          if (await tooMany(db, req, "who", 40)) return no("many", 429);
+          const name = await db.prepare("SELECT name FROM players WHERE id = ?").bind(who).first("name");
+          return name == null ? no("none", 404) : json({ name });
+        }
         const key = /^\/api\/orders\/([0-9a-f]{32})$/.exec(path)?.[1];
         if (key && GET) {
-          const state = await db.prepare("SELECT state FROM orders WHERE key = ?").bind(key).first("state");
+          const state = await db.prepare("SELECT CASE WHEN got IS NOT NULL THEN 'in' ELSE state END AS state FROM orders WHERE key = ?").bind(key).first("state");
           return state ? json({ state }) : no("none", 404);
         }
         return no("none", 404);

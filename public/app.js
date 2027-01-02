@@ -35,7 +35,13 @@ function digitsIn(){
   slots.forEach((h,i)=>{h.classList.toggle("next",i===v.length);if(v[i]===shown[i])return;h.textContent="";if(v[i]!=null)h.append(el("b",0,v[i]))});
   shown=v;$("card").classList.toggle("full",v.length===5);$("tip").hidden=v.length>0;if(v.length===5)$("e1").hidden=true;
 }
-$("pid").oninput=digitsIn;
+$("pid").oninput=()=>{digitsIn();whose()};
+/* Whose number it is, so that nobody pays for a wrong one. */
+let asked="",found=null;
+async function whose(){const v=$("pid").value;if(v===asked)return;asked=v;found=null;$("who").textContent="";$("e1").hidden=true;$("step").hidden=true;if(v.length<5)return;
+  try{const p=await call("player/"+v);if(asked!==v)return;found=true;$("who").textContent=p.name||"یاریزان";$("step").hidden=false}
+  catch(x){if(asked!==v)return;found=x.why==="none"?false:null;asked="";$("e1").textContent=found===false?NOID:"پەیوەندی نەکرا. ئینتەرنێتەکەت سەیر بکە و دووبارە ژمارەکە بنووسە.";$("e1").hidden=false}}
+const FIVE="هەر ٥ ژمارەکەی ئایدییەکەت بنووسە.",NOID="ئەم ئایدییە نەدۆزرایەوە. یارییەکە بکەرەوە کاتێک ئینتەرنێتت هەیە، پاشان ژمارەکە لە بەشی «هەژمار» سەیر بکەرەوە.";
 const phone=()=>{let d=digits($("from").value);if(d.startsWith("00964"))d="0"+d.slice(5);else if(d.startsWith("964"))d="0"+d.slice(3);return d};
 $("from").oninput=()=>{if(/^07\d{9}$/.test(phone()))$("e2").hidden=true};
 document.querySelectorAll(".copy").forEach(b=>b.onclick=async()=>{
@@ -48,19 +54,19 @@ const call=async(path,data)=>{const c=new AbortController(),t=setTimeout(()=>c.a
     const v=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error("api"),{why:r.status===429?"many":v.why});return v}finally{clearTimeout(t)}};
 const hex=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,"0")).join("");
 let live=false,ref=hex(),timer=0;
-const NO={closed:"فرۆشگاکە ئێستا داخراوە. پارە مەنێرە.",price:"نرخەکان گۆڕاون. لاپەڕەکە نوێ بکەرەوە.",many:"زۆر جار داتگرت. خولەکێک بوەستە و دووبارە دایبگرە."};
+const NO={player:"ئەم ئایدییە نەدۆزرایەوە. ژمارەکە سەیر بکەرەوە.",closed:"فرۆشگاکە ئێستا داخراوە. پارە مەنێرە.",price:"نرخەکان گۆڕاون. لاپەڕەکە نوێ بکەرەوە.",many:"زۆر جار داتگرت. خولەکێک بوەستە و دووبارە دایبگرە."};
 
 $("form").onsubmit=async e=>{e.preventDefault();
   const id=digits($("pid").value),from=phone();
-  $("e1").hidden=id.length===5;$("e2").hidden=/^07\d{9}$/.test(from);$("e3").hidden=true;
+  if(found!==true){if(id.length<5)$("e1").textContent=FIVE;$("e1").hidden=false}else $("e1").hidden=true;$("e2").hidden=/^07\d{9}$/.test(from);$("e3").hidden=true;
   if(!$("e1").hidden)return $("pid").focus();if(!$("e2").hidden)return $("from").focus();
   const p=PACKS[pack];
   $("go").disabled=true;$("go").textContent="دەنێردرێت…";
-  try{order=await call("orders",{ref,player:id,coins:p.coins,iqd:p.iqd,way:WAYS[way].id,from});ref=hex();keep.set(order);$("form").reset();digitsIn();draw();done(true)}
+  try{order=await call("orders",{ref,player:id,coins:p.coins,iqd:p.iqd,way:WAYS[way].id,from});ref=hex();keep.set(order);$("form").reset();digitsIn();whose();draw();done(true)}
   catch(x){$("e3").textContent=NO[x.why]||"داواکارییەکە نەنێردرا. ئینتەرنێتەکەت سەیر بکە و دووبارە «پارەکەم نارد» دابگرە. پارەکە دووبارە مەنێرە.";$("e3").hidden=false}
   $("go").disabled=false;$("go").textContent="پارەکەم نارد"};
 
-const SAY={wait:["داواکارییەکەت گەیشت","کە پارەکەمان بینی، کۆینەکان دەچنە سەر ئایدییەکەت."],ok:["پارەکەت گەیشت","کۆینەکانت لەسەر ئایدییەکەت دادەنرێن. یارییەکی خۆش!"],no:["پارەکەمان نەدۆزییەوە","پەیوەندی بکە بە 0775 152 2225 و کۆدی داواکارییەکە بڵێ."]};
+const SAY={wait:["داواکارییەکەت گەیشت","کە پارەکەمان بینی، کۆینەکان دەچنە سەر ئایدییەکەت."],ok:["پارەکەت گەیشت","یارییەکە بکەرەوە، کۆینەکان خۆیان دێن."],in:["کۆینەکانت لە یارییەکەدان","یارییەکی خۆش!"],no:["پارەکەمان نەدۆزییەوە","پەیوەندی بکە بە 0775 152 2225 و کۆدی داواکارییەکە بڵێ."]};
 function paint(){const s=SAY[order.state]||SAY.wait;$("st").textContent=s[0];$("sd").textContent=s[1];$("slip").textContent="";
   for(const [k,v] of [["کۆدی داواکاری",order.code],["کۆین",fmt(order.coins)],["ئایدی",order.player],["بڕی پارە",fmt(order.iqd)+" IQD"]]){const r=el("div","row");r.append(el("span",0,k),el("b","num",v));$("slip").append(r)}}
 function done(go){pack=Math.max(0,PACKS.findIndex(p=>p.coins===order.coins));draw();paint();$("form").hidden=true;$("sent").hidden=false;if(go){$("sent").scrollIntoView({block:"start"});$("sent").focus({preventScroll:true})}
@@ -79,11 +85,11 @@ function office(rows,sum){
   for(const r of rows){const o=el("div","ord"),a=el("div"),b=el("div"),x=el("div","act");
     const h=el("b");h.append(el("bdi","num",fmt(r.iqd))," دینار");a.append(h,el("br"));
     const s=el("span");s.append((NAME[r.way]||"")+"، لە ",el("bdi","num",r.from));a.append(s);
-    b.style.textAlign="left";b.append(el("b","num",fmt(r.coins)),el("br"));const t=el("span");t.append("ئایدی ",el("bdi","num",r.player));b.append(t);
+    b.style.textAlign="left";b.append(el("b","num",fmt(r.coins)),el("br"));const t=el("span");if(r.name)t.append(el("bdi",0,r.name)," ");t.append(el("bdi","num",r.player));b.append(t);
     const d=new Date(+r.at||0),m=el("span");m.style.gridColumn="1/-1";m.append(el("bdi","num",`${r.code}  ${d.getDate()}/${d.getMonth()+1}  ${String(d.getHours()).padStart(2,0)}:${String(d.getMinutes()).padStart(2,0)}`));
     const act=(n,c,v)=>{const q=el("button",c,n);q.onclick=async()=>{q.disabled=true;try{await call("admin",{do:"mark",key:r.key,state:v});await load()}catch{q.disabled=false;q.textContent="نەکرا، دووبارە"}};x.append(q)};
     if(r.state==="wait"){act("پارەکە گەیشت","yes","ok");act("نەگەیشتووە","","no")}
-    else{const f=el("span",r.state==="ok"?"ok":"no",r.state==="ok"?"پارەکە گەیشتووە":"پارەکە نەگەیشتووە");f.style.cssText="flex:1;align-self:center";x.append(f);act("بیگەڕێنەوە","","wait")}
+    else{const f=el("span",r.state==="ok"?"ok":"no",r.got?"کۆینەکان چوونەتە ناو یارییەکە":r.state==="ok"?"پارەکە گەیشتووە. کۆینەکان کە یارییەکەی کردەوە دەچن.":"پارەکە نەگەیشتووە");f.style.cssText="flex:1;align-self:center";x.append(f);if(!r.given)act("بیگەڕێنەوە","","wait")}
     o.append(a,b,m,x);L.append(o)}
 }
 let last="";

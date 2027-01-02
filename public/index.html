@@ -71,7 +71,7 @@ form,.sent{width:100%;max-width:560px;margin:auto;padding:22px 16px calc(40px + 
 .card .logo{position:absolute;left:6.5%;top:9%;height:21%}
 .card .hat{position:absolute;right:5%;top:5%;height:38%}
 .card p{position:absolute;right:7%;bottom:7%;font-size:14.5px;color:#d9c0a8}
-.card .lvl{right:auto;left:7%;direction:rtl}
+.card .lvl{right:auto;left:7%;direction:rtl}#who{color:#ffd980;font-weight:700;font-size:17px;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#step{display:grid;gap:34px}
 .slots{position:absolute;inset:47% 6.5% auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3%}
 .slots span{height:clamp(54px,16vw,78px);border-radius:12px;display:grid;place-items:center;background:#080506;box-shadow:inset 0 3px 7px #000,0 1px 0 #ffffff2e;font-size:clamp(34px,10.5vw,50px);font-weight:600;line-height:1}
 .slots b{background:linear-gradient(#fff0c2,#ffc64a 45%,#b8730f 62%,#ffd980);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #000);animation:press .26s ease-out}
@@ -126,10 +126,11 @@ form,.sent{width:100%;max-width:560px;margin:auto;padding:22px 16px calc(40px + 
     <p class="hint">٥ ژمارەیە و لەناو یارییەکە لە بەشی «هەژمار» نووسراوە.</p>
     <div class="card" id="card"><img class="logo" src="onyx.webp" alt=""><img class="hat" src="hat.webp" alt="">
       <div class="slots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-      <p class="lvl" id="tip">ژمارەکە لێرە بنووسە</p><p>ئایدی</p>
+      <p class="lvl" id="tip">ژمارەکە لێرە بنووسە</p><p class="lvl" id="who" role="status"></p><p>ئایدی</p>
       <input id="pid" inputmode="numeric" autocomplete="off" aria-describedby="e1"></div>
     <p class="bad" id="e1" role="alert" hidden>هەر ٥ ژمارەکەی ئایدییەکەت بنووسە.</p>
   </section>
+  <div id="step" hidden>
   <fieldset>
     <legend>پارەکە بە چی دەنێریت؟</legend>
     <div class="ways" id="ways"></div>
@@ -149,6 +150,7 @@ form,.sent{width:100%;max-width:560px;margin:auto;padding:22px 16px calc(40px + 
     <button class="go" id="go">پارەکەم نارد</button>
     <p class="bad" id="e3" role="alert" hidden style="text-align:center;margin:0"></p>
     <p class="small">کۆین تەنها بۆ یاریکردنە و نابێتەوە بە پارە.<br>پرسیارێکت هەیە؟ <a class="num" href="tel:+9647751522225">0775 152 2225</a></p>
+  </div>
   </div>
 </form>
 <section class="sent" id="sent" hidden tabindex="-1">
