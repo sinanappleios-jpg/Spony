@@ -164,7 +164,7 @@ function stageOn(txt){$('stage').hidden=false;$('nm').textContent=txt;$('ty').te
 function show(d){
  const A=d.auction,R=A.records,s=d.specs||{},ds=R.flatMap(r=>[dmg(r.damage),dmg(r.damage2)]).filter(Boolean),ts=R.map(r=>ttl(r.title)).filter(Boolean),found=A.state==='found';
  const zs=new Set(ds.flatMap(x=>x.z)),crash=ds.some(x=>x.k==='crash'),harm=ds.some(x=>x.k==='harm')||ts.some(t=>t.bad),light=ds.some(x=>x.k==='light'),hit=R.filter(r=>[dmg(r.damage),dmg(r.damage2)].some(x=>x&&x.k!=='none'&&x.k!=='light'));
- const name=[s.year,s.make,s.model,s.trim].filter(Boolean).join(' ')||[year(d.vin||''),maker(d.vin||'')].filter(Boolean).join(' ');
+ const name=[s.year,s.make,s.model,(s.trim||'').length<20?s.trim:''].filter(Boolean).join(' ')||[year(d.vin||''),maker(d.vin||'')].filter(Boolean).join(' ');
  const list=[...new Set(ds.filter(x=>x.k!=='none').map(x=>x.ku))].join('، ');
  // stage: only real photos of this car
  $('stage').hidden=false;$('nm').innerHTML=L(name);
@@ -210,7 +210,7 @@ function show(d){
  C.push('بە کۆمپیوتەر هەموو سیستەمەکان سکان بکە، بەتایبەتی ئێربەگ');
  sec('chk','پشکنین','پێش کڕین ئەمانە بپشکنە',`<ul>${C.map(c=>`<li>${c}</li>`).join('')}</ul>`);
  if(!d.sample){const Q=A.sources||[],SS=[['NHTSA، تایبەتمەندی و بانگهێشتنەوە',d.specs?'y':'x',d.specs?'هات':'نەهات'],...(Q.length?Q.map(x=>[`Copart و IAAI لە ڕێی ${x.name}`,x.ok?'y':'x',x.ok?'پشکنرا':'وەڵامی تەواو نەبوو']):[['Copart و IAAI',A.state==='off'?'':'x',A.state==='off'?'نەبەستراوە':'نەهات']])];
-  sec('src','سەرچاوە','سەرچاوەکان',`<ul class="src">${SS.map(x=>q(esc(x[0]),x[1],x[2])).join('')}</ul><div class="note" style="margin-top:22px"><p>بۆ دڵنیایی زیاتر، ڤینەکە کۆپی بکە و لەم وێبسایتانەدا بیپشکنە. CARFAX و AutoCheck پارەیین.</p><div class="acts"><button id="cv">کۆپی ڤین</button><a href="https://finalbid.vin/en" target="_blank" rel="noreferrer">FinalBid</a><a href="https://www.nicb.org/vincheck" target="_blank" rel="noreferrer">NICB</a><a href="https://www.carfax.com" target="_blank" rel="noreferrer">CARFAX</a><a href="https://www.autocheck.com" target="_blank" rel="noreferrer">AutoCheck</a></div></div>`)}
+  sec('src','سەرچاوە','سەرچاوەکان',`<ul class="src">${SS.map(x=>q(esc(x[0]),x[1],x[2])).join('')}</ul><div class="note" style="margin-top:22px"><p>بۆ دڵنیایی زیاتر، ڤینەکە کۆپی بکە و لەم وێبسایتانەدا بیپشکنە. پشکنینی سەرەتایی EpicVIN بەخۆڕاییە، ڕاپۆرتی تەواوی پارەییە. CARFAX و AutoCheck پارەیین.</p><div class="acts"><button id="cv">کۆپی ڤین</button><a href="https://epicvin.com/" target="_blank" rel="noreferrer">EpicVIN</a><a href="https://finalbid.vin/en" target="_blank" rel="noreferrer">FinalBid</a><a href="https://www.nicb.org/vincheck" target="_blank" rel="noreferrer">NICB</a><a href="https://www.carfax.com" target="_blank" rel="noreferrer">CARFAX</a><a href="https://www.autocheck.com" target="_blank" rel="noreferrer">AutoCheck</a></div></div>`)}
  $('r').innerHTML=S.map(x=>x[2]).join('');$('nav').firstChild.innerHTML=S.map(x=>`<button data-go="s-${x[0]}">${x[1]}</button>`).join('');
  if($('zones')){$('zones').innerHTML=zoneRects();ALL.forEach(x=>$('z'+x).classList.toggle('on',zs.has(x)))}
  ['v','nav','r'].forEach(i=>$(i).hidden=false);
@@ -238,7 +238,7 @@ const ring={n:0,a:0,v:0,drag:null,on:false,idle:0,mine:[]};
 function spin(list,label){
  const P=list.slice(0,24),n=P.length,w=Math.min(box().clientWidth*.74,520),slots=Math.max(n,5),r=w/2/Math.tan(Math.PI/slots)+14;
  ring.n=n;ring.list=list;ring.step=360/slots;ring.a=0;ring.v=0;ring.idle=performance.now();
- $('ring').style.setProperty('--w',w+'px');$('ring').dataset.r=r;
+ $('ring').style.setProperty('--w',w+'px');$('ring').dataset.r=r;$('view').style.minHeight=w*.8+24+'px';
  $('ring').innerHTML=P.map((u,i)=>`<img src="${esc(u)}" data-i="${i}" draggable="false" referrerpolicy="no-referrer" alt="${esc(label)}، وێنەی ${i+1} لە ${n}" style="transform:rotateY(${i*ring.step}deg) translateZ(${r}px)">`).join('');
  $('none').hidden=!!n;st.classList.toggle('nil',!n);$('turn').hidden=n<2;turn();if(n>1&&!calm&&!ring.on){ring.on=true;requestAnimationFrame(tick)}}
 const box=()=>$('stage');
