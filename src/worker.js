@@ -105,7 +105,6 @@ async function admin(db, req) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url), path = url.pathname, db = env.DB, GET = req.method === "GET", POST = req.method === "POST";
-    if (url.hostname === "www.onyxpool.shop") { url.hostname = "onyxpool.shop"; return Response.redirect(url, 301); }
     if (path.startsWith("/api/")) {
       try {
         if (path === "/api/shop" && GET) return json({ open: await isOpen(db) });

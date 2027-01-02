@@ -4,8 +4,8 @@ compatibility_date = "2026-12-01"
 [assets]
 directory = "public"
 binding = "ASSETS"
-run_worker_first = true
+run_worker_first = ["/api/*", "/admin", "/admin/"]
 [[d1_databases]]
 binding = "DB"
 database_name = "onyxpool"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "bc4196f3-7bfd-464c-9c68-5b083f8b9b61"
