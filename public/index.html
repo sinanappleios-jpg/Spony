@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پشکنینی ڤین</title>
+<meta name="claude:search" content="A Kurdish (Sorani) VIN check page. Type a 17-character car VIN; real auction photos of that car turn on a 3D ring, or your own photos, and a report follows: damage history with photos, damage type and place, mileage over time, title status, recalls and specs. Dark blue studio look. Similar to a vehicle history report.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700;800&family=Vazirmatn:wght@400;600;700&display=swap">
+<style>
+:root,:root[data-theme]{color-scheme:dark;--bg:#07090f;--ink:#f4f6ff;--dim:#9aa3c0;--line:#252b40;--hit:#ff4b33;--hitx:#ff8570;--ice:#8fd0ff;--soft:#111626}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Noto Kufi Arabic",Vazirmatn,Tahoma,sans-serif;font-weight:800;line-height:1.4;margin:0}
+h2{font-size:24px;margin-bottom:14px}p{margin:0}
+.w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+[hidden]{display:none!important}bdi{unicode-bidi:isolate}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{padding-block:20px 26px;background:radial-gradient(80% 60% at 50% 100%,#1d3f86 0,#0e1d43 50%,#07090f 100%)}
+.hero header{font-weight:700;margin-bottom:24px}
+.hero h1{font-size:clamp(29px,6vw,50px);max-width:17em;animation:up .8s both}
+.hero form{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;max-width:760px;animation:up .8s .12s both}
+#vin{flex:1 1 280px;height:60px;border:1px solid #5b78bd;border-radius:14px;background:#0b1124;color:#fff;padding:0 16px;font:700 19px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;direction:ltr;text-align:left;text-transform:uppercase;transition:box-shadow .3s,border-color .3s}
+#vin:focus{border-color:var(--ice);box-shadow:0 0 0 5px #8fd0ff33;outline:0}
+#vin::placeholder{color:#9aa3c0;font:400 17px Vazirmatn,Tahoma,sans-serif;letter-spacing:0}
+#go{height:60px;padding:0 30px;border:0;border-radius:14px;background:var(--hit);color:#1c0300;font-weight:700;font-size:18px;flex:1 0 130px;max-width:100%;transition:transform .15s}
+#go:active{transform:scale(.97)}#go:disabled{opacity:.6}
+#msg{display:block;margin-top:10px;font-size:15px;min-height:28px;color:#d3dcf5}
+#plate{direction:ltr;display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:clamp(2px,.6vw,7px);margin-top:20px;animation:up .8s .24s both}
+#plate i{font:700 clamp(15px,3.3vw,34px)/1 ui-monospace,Menlo,Consolas,monospace;height:clamp(40px,8.4vw,86px);display:grid;place-items:center;background:#0b1430;border-radius:clamp(5px,1vw,12px);border-bottom:4px solid var(--c);color:#fff;transition:background .25s,transform .25s}
+#plate i.on{background:#1b3574;transform:translateY(-3px)}
+#plate span{font:600 14px/1.4 Vazirmatn,Tahoma,sans-serif;color:var(--c);text-align:center;direction:rtl;margin-top:2px}
+.try{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:22px;color:#d3dcf5}.try button{min-height:44px;padding:6px 16px;border-radius:22px;border:1px solid #5b78bd;background:#0b1430;color:#fff}
+</style>
+<section class="hero"><div class="w">
+<header>پشکنینی ڤین</header>
+<h1>پێش ئەوەی بیکڕیت، بزانە چی بەسەر هاتووە</h1>
+<form id="f"><input id="vin" maxlength="25" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ڤینەکە لێرە بنووسە" aria-label="ژمارەی ڤین"><button id="go">پشکنین</button></form>
+<span id="msg" role="status">ڤین لەسەر شووشەی پێشەوە یان سنووقی دەرگای شۆفێرە.</span>
+<div id="plate" aria-hidden="true"></div>
+<div class="try"><span>نموونە ببینە:</span><button data-s="0">پیکابی فۆرد</button><button data-s="1">SUV</button><button data-s="2">سێدان</button><button id="my">وێنەی خۆم بکە بە 3D</button></div>
+</div></section>
+<style>
+#stage{position:relative;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px;padding-block:18px;min-height:clamp(430px,62vw,640px);background:radial-gradient(70% 60% at 50% 45%,#1d3f86 0,#0e1d43 55%,#07090f 100%);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#cap{text-align:center;padding-inline:16px}#cap b{display:block;font:800 clamp(21px,4vw,32px)/1.4 "Noto Kufi Arabic",Vazirmatn,sans-serif}#cap span{font-size:15px;color:#c5d0ee}
+#sets{display:flex;gap:8px;overflow-x:auto;padding-inline:16px;justify-content:safe center}#sets button{flex:none;min-height:44px;padding:4px 16px;border-radius:22px;border:1px solid #5b78bd;background:#0b1430;color:#fff}#sets [aria-pressed=true]{background:#8fd0ff;color:#07102a;font-weight:700}
+#view{perspective:1100px;display:grid;place-items:center;min-height:clamp(230px,40vw,420px);cursor:grab}
+#ring{position:relative;width:var(--w,300px);aspect-ratio:4/3;transform-style:preserve-3d;will-change:transform}
+#ring img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;background:#0b1430;backface-visibility:hidden;-webkit-backface-visibility:hidden;-webkit-box-reflect:below 6px linear-gradient(transparent 76%,#ffffff38)}
+#stage.nil{min-height:0;padding-block:34px;grid-template-rows:none}#stage.nil #view{display:none}.nil #none,.nil #ctl{grid-row:auto}
+#none{grid-row:3;align-self:center;justify-self:center;max-width:26em;text-align:center;padding-inline:20px;font-size:18px;color:#d3dcf5}
+#ctl{margin-top:26px;grid-row:4;position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}#turn{display:flex;gap:8px;align-items:center}#turn button{width:48px;height:48px;border-radius:50%;border:1px solid #8fd0ff;background:#0b1430;color:#fff;font-size:26px;line-height:1}#cnt{min-width:4em;text-align:center;font-weight:700}
+#up{min-height:48px;display:grid;place-items:center;padding:6px 20px;border-radius:24px;background:#8fd0ff;color:#07102a;font-weight:700;cursor:pointer;position:relative}#up input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}#up:focus-within{outline:3px solid #fff;outline-offset:2px}
+.seek::after{content:"";position:absolute;inset-block:0;width:120px;background:linear-gradient(90deg,transparent,#8fd0ff66,transparent);animation:sw 1.2s linear infinite alternate}@keyframes sw{from{left:-120px}to{left:100%}}
+#big{position:fixed;inset:0;z-index:20;background:#04060cf2;display:grid;place-items:center;perspective:1100px;padding:60px 10px 20px}#big img{max-width:100%;max-height:100%;min-height:0;border-radius:12px;transition:transform .12s linear}#bigx{position:absolute;top:10px;inset-inline-end:12px;min-height:44px;padding:4px 18px;border-radius:22px;border:1px solid #fff;background:#0b1430;color:#fff}
+#v{padding-block:28px;background:#131a30;color:#fff;transition:background .6s}#v.bad{background:var(--hit);color:#1c0300}
+#v .big{font-size:clamp(25px,5vw,40px)}#v p{max-width:44em;margin-top:6px}#vb>*{animation:up .6s both}
+.tag{display:block;font-weight:700;margin-bottom:6px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.acts button,.acts a{min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid currentColor;background:none;color:inherit;text-decoration:none;font-weight:600;transition:transform .15s}.acts :active{transform:scale(.96)}
+#nav{position:sticky;top:0;z-index:5;background:#07090ff2;border-bottom:1px solid var(--line)}#nav .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}#nav button{flex:none;min-height:50px;padding:0 13px;border:0;background:none;color:var(--dim);font-weight:600}#nav button:hover{color:#fff}
+#r{padding-block:38px 54px;display:grid;gap:58px}#r>section{scroll-margin-top:66px;animation:up .7s .2s both}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:20px 24px;margin:0}
+.facts dt{color:var(--dim);font-size:15px}.facts dd{margin:0;font-weight:700;font-size:19px;line-height:1.5}
+.lead{font-size:18px;max-width:46em}.lead p+p{margin-top:10px}
+.src{list-style:none;padding:0!important;display:grid;gap:0 34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.src li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-block:9px;margin:0!important}.src b{font-weight:600;color:var(--dim);text-align:end}.src .y{color:var(--ice)}.src .x{color:var(--hitx)}
+.rec{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;border-top:2px solid var(--line);padding-block:20px 30px}.rec h3{margin:0;font-size:23px;line-height:1.5;color:var(--hitx)}.rec h3.ok{color:var(--ink)}.rec .when{color:var(--ice);font-weight:700}
+.ph{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}.ph a{flex:none;scroll-snap-align:start}.ph img{height:200px;width:auto;max-width:82vw;border-radius:12px;display:block;background:var(--soft)}
+#car{display:block;width:100%;max-width:640px;margin:auto}#car .z{fill:transparent}#car .z.on{fill:var(--hit);opacity:.86}#car text{font:700 17px Vazirmatn,Tahoma,sans-serif;fill:#fff;text-anchor:middle}
+.km{display:grid;gap:12px}.km div{display:grid;gap:4px}.km i{display:block;height:20px;border-radius:0 10px 10px 0;border-radius:10px;background:linear-gradient(90deg,#8fd0ff,#3b6fe0);transform-origin:right;animation:gr 1.1s .4s both}.km i.x{background:var(--hit)}@keyframes gr{from{transform:scaleX(0)}}
+.ask{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}.ask input{height:48px;width:190px;border-radius:10px;border:1px solid #5b78bd;background:#0b1124;color:#fff;font:600 17px Vazirmatn,sans-serif;padding:0 12px}
+#r ul{margin:0;padding-inline-start:20px}#r li{margin-block:6px}
+.note{background:var(--soft);border-radius:16px;padding:20px}.warn{color:var(--hitx);font-weight:700}
+.two{display:grid;gap:34px;align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+footer{background:#0e1d43;padding-block:24px;font-size:15px}footer p{max-width:60em}
+@media print{.hero,#stage,#big,#nav,.acts,.ask,footer{display:none}body,#v,#v.bad{background:#fff;color:#000}:root,:root[data-theme]{color-scheme:light;--ink:#000;--dim:#444;--hitx:#a00;--soft:#fff;--ice:#000}}
+</style>
+<main><div id="stage" hidden><div id="cap"><b id="nm"></b><span id="ty"></span></div><div id="sets"></div><div id="view"><div id="ring"></div></div><p id="none" hidden><span id="nt"></span></p><div id="ctl"><span id="turn" hidden><button id="pv" aria-label="وێنەی پێشوو">›</button><bdi id="cnt" dir="ltr"></bdi><button id="nx" aria-label="وێنەی دواتر">‹</button></span><label id="up">وێنەی سەیارەکە دابنێ<input id="own" type="file" accept="image/*" multiple></label></div></div>
+<div id="big" role="dialog" aria-label="وێنەی گەورە" hidden><button id="bigx">داخستن</button><img id="bigi" alt="وێنەی سەیارەکە بە گەورەیی"></div>
+<section id="v" aria-live="polite" hidden><div class="w" id="vb"></div></section><nav id="nav" hidden><div class="w"></div></nav><div class="w" id="r" hidden></div></main>
+<footer><div class="w"><p>تایبەتمەندی و بانگهێشتنەوە لە NHTSA ـی ئەمریکا، تۆماری دەعم لە مەزادەکانی Copart و IAAI. هەموو دەعمێک تۆمار ناکرێت، بۆیە ئەم ڕاپۆرتە شوێنی پشکنینی وەستا ناگرێتەوە.</p></div></footer>
+<script>{
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),L=s=>`<bdi>${esc(s)}</bdi>`;
+// zones: first letter F/M/B = front, middle, back; second R/C/L = car's right, centre, left
+const X={F:[40,170],M:[210,270],B:[480,130]},Y={R:[50,48],C:[98,134],L:[232,48]},ALL=[];
+for(const x in X)for(const y in Y)ALL.push(x+y);
+const zoneRects=()=>ALL.map(z=>`<rect class="z" id="z${z}" x="${X[z[0]][0]}" width="${X[z[0]][1]}" y="${Y[z[1]][0]}" height="${Y[z[1]][1]}"/>`).join('');
+const has=(a)=>ALL.filter(z=>[...a].some(c=>z.includes(c)));
+// [pattern, Kurdish, zones, kind]  kind: crash | harm | light | none
+const D=[
+[/LEFT.*FRONT|FRONT.*LEFT/,'پێشەوەی چەپ',['FL'],'crash'],[/RIGHT.*FRONT|FRONT.*RIGHT/,'پێشەوەی ڕاست',['FR'],'crash'],
+[/LEFT.*REAR|REAR.*LEFT/,'دواوەی چەپ',['BL'],'crash'],[/RIGHT.*REAR|REAR.*RIGHT/,'دواوەی ڕاست',['BR'],'crash'],
+[/FRONT.*REAR/,'پێشەوە و دواوە',has('FB'),'crash'],[/FRONT/,'پێشەوە',has('F'),'crash'],[/REAR/,'دواوە',has('B'),'crash'],
+[/LEFT/,'لای چەپ',has('L'),'crash'],[/RIGHT/,'لای ڕاست',has('R'),'crash'],[/SIDE/,'تەنیشت (دیاری نەکراوە کام لا)',has('RL'),'crash'],
+[/ROLL/,'هەڵگەڕانەوە',ALL,'crash'],[/ALL OVER/,'هەموو لایەکی',ALL,'crash'],[/FRAME|STRUCT/,'شاسی',[],'crash'],[/COLLISION/,'پێکدادان',[],'crash'],
+[/WATER|FLOOD/,'ئاو تێچوون (لافاو)',[],'harm'],[/BURN|FIRE/,'سووتان',[],'harm'],[/HAIL/,'تەرزە',['FC','MC','BC'],'harm'],[/ROOF|TOP/,'سەقف',['MC'],'harm'],
+[/UNDER/,'ژێر سەیارە',[],'harm'],[/VANDAL/,'تێکدان بە ئەنقەست',[],'harm'],[/THEFT|STRIP/,'دزین یان داماڵینی پارچە',[],'harm'],[/BIO|CHEM/,'پیسبوونی کیمیایی یان بایۆلۆجی',[],'harm'],
+[/REPAIR/,'چاککردنەوەی ناتەواو',[],'harm'],[/VIN/,'کێشەی ژمارەی ڤین',[],'harm'],[/MECH|ENGINE|TRANSM|ELECTR/,'کێشەی میکانیکی',[],'harm'],
+[/MINOR|DENT|SCRATCH/,'قۆپان و خەوشی بچووک',[],'light'],[/NORMAL|WEAR|NONE|NO DAMAGE/,'بەکارهێنانی ئاسایی، بێ زیانی تۆمارکراو',[],'none']];
+const dmg=t=>{if(!t)return null;const u=String(t).toUpperCase(),m=D.find(d=>d[0].test(u));return m?{ku:m[1],z:m[2],k:m[3]}:{ku:t,z:[],k:'harm'}};
+const T=[[/DESTR|NON.?REP|JUNK|SCRAP|PARTS/,'تەنها بۆ پارچە، چاک ناکرێتەوە',1],[/REBUILT|RECONSTR/,'سالڤج بووە و چاککراوەتەوە (Rebuilt)',1],[/SALV/,'سالڤج (Salvage)',1],[/FLOOD|WATER/,'لافاو',1],[/CLEAN|CLEAR/,'پاک (Clean)',0]];
+const ttl=t=>{if(!t)return null;const m=T.find(x=>x[0].test(String(t).toUpperCase()));return m?{ku:m[1],bad:m[2]}:{ku:t,bad:0}};
+const W={body:[[/SUV|Sport Utility/i,'SUV'],[/Sedan/i,'سێدان'],[/Pickup/i,'پیکاب'],[/Coupe/i,'کۆپێ'],[/Hatch/i,'هاچباک'],[/Van/i,'ڤان'],[/Wagon/i,'واگن'],[/Convert/i,'سەرکراوە']],
+fuel:[[/Electric/i,'کارەبا'],[/Gasoline/i,'بەنزین'],[/Diesel/i,'دیزڵ']],gear:[[/CVT|Continuously/i,'CVT'],[/Auto/i,'ئۆتۆماتیک'],[/Manual/i,'عادی']],
+drive:[[/AWD|All/i,'AWD'],[/4WD|4x4/i,'4x4'],[/FWD|Front/i,'پێشەوە'],[/RWD|Rear/i,'دواوە']],
+land:[[/UNITED STATES/i,'ئەمریکا'],[/JAPAN/i,'یابان'],[/KOREA/i,'کۆریا'],[/GERMANY/i,'ئەڵمانیا'],[/MEXICO/i,'مەکسیک'],[/CANADA/i,'کەنەدا'],[/CHINA/i,'چین'],[/UNITED KINGDOM/i,'بەریتانیا']],
+part:[[/AIR ?BAG/i,'ئێربەگ'],[/BRAKE/i,'برێک'],[/STEER/i,'سوکان'],[/SEAT ?BELT/i,'پشتێنی سەلامەتی'],[/SEAT/i,'کورسی'],[/FUEL/i,'سیستەمی سووتەمەنی'],[/ENGINE/i,'مەکینە'],[/POWER TRAIN/i,'گێڕ و گواستنەوەی هێز'],[/ELECTR/i,'کارەبا'],[/LIGHT/i,'لایت'],[/SUSPENSION/i,'دەبڵ و سەسپێنشن'],[/TIRE|WHEEL/i,'تایە و ویل'],[/CAMERA|BACK OVER/i,'کامێرای دواوە'],[/VISIB|WIPER/i,'شووشە و بینین'],[/LATCH|LOCK/i,'قفڵی دەرگا'],[/STRUCT/i,'بۆدی']]};
+const tr=(k,s)=>s?(W[k].find(x=>x[0].test(s))||[0,s])[1]:null;
+const num=n=>Number(n).toLocaleString('en-US'),day=d=>/^\d{4}-\d\d-\d\d/.test(d||'')?d.slice(0,10):d;
+const km=m=>`${num(Math.round(m*1.609))} کم (${num(m)} میل)`;
+const facts=a=>`<dl class="facts">${a.filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${L(v)}</dd></div>`).join('')}</dl>`;
+
+// Checks that need no server
+const okShape=v=>/^[A-HJ-NPR-Z0-9]{17}$/.test(v);
+const digit=v=>{const s=[...v].reduce((a,c,i)=>a+(/\d/.test(c)?+c:'12345678 12345 7 923456789'[c.charCodeAt(0)-65]|0)*[8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2][i],0)%11;return v[8]===(s===10?'X':String(s))};
+const from=v=>({1:'ئەمریکا',4:'ئەمریکا',5:'ئەمریکا',7:'ئەمریکا',2:'کەنەدا',3:'مەکسیک',J:'یابان',L:'چین',W:'ئەڵمانیا'})[v[0]]||(/^K[L-R]/.test(v)?'کۆریا':/^S[A-M]/.test(v)?'بەریتانیا':null);
+
+
+const MAPSVG=`<svg id="car" viewBox="0 0 640 330" role="img" aria-label="وێنەی سەیارە لە سەرەوە، شوێنی زیانەکان بە سوور">
+<defs><clipPath id="b"><path id="bp" d="M62 96Q74 66 128 62L500 58Q574 60 592 92Q604 122 604 165Q604 208 592 238Q574 270 500 272L128 268Q74 264 62 234Q46 204 46 165Q46 126 62 96Z"/></clipPath>
+<linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#eef1fb"/><stop offset="1" stop-color="#b9c3ea"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33406f"/><stop offset="1" stop-color="#0c1024"/></linearGradient></defs>
+<path d="M70 118Q84 88 138 84L510 80Q584 82 602 114Q616 146 614 187Q614 232 602 258Q584 294 510 296L138 292Q84 288 72 258Z" fill="#0a1d77" opacity=".5"/>
+<g fill="#0c1024"><rect x="118" y="50" width="78" height="24" rx="9"/><rect x="118" y="256" width="78" height="24" rx="9"/><rect x="456" y="47" width="78" height="24" rx="9"/><rect x="456" y="259" width="78" height="24" rx="9"/></g>
+<path d="M232 62l-14-20q-2-6 6-6l16 4 10 21zM232 268l-14 20q-2 6 6 6l16-4 10-21z" fill="#dfe5fb"/>
+<use href="#bp" fill="url(#p)"/>
+<g clip-path="url(#b)" id="zones"></g>
+<g fill="none" stroke="#8f9bcb" stroke-width="2"><path d="M76 108Q150 92 222 92M76 222Q150 238 222 238M64 165H84"/><path d="M500 92Q560 98 590 112M500 238Q560 232 590 218"/><path d="M330 59V88M330 242V271M440 59V90M440 240V271M222 61V92M222 238V269"/></g>
+<path d="M222 92Q200 165 222 238L272 222Q260 165 272 108Z" fill="url(#g)"/><path d="M500 92Q518 165 500 238L462 220Q470 165 462 110Z" fill="url(#g)"/>
+<path d="M234 86H492L456 100H282ZM234 244H492L456 230H282Z" fill="url(#g)"/>
+<path d="M228 104Q214 160 226 200L236 196Q226 158 240 110Z" fill="#fff" opacity=".28"/>
+<g fill="#fff6c9" stroke="#8f9bcb"><path d="M62 98Q74 78 104 74L96 92Q78 98 66 116ZM62 232Q74 252 104 256L96 238Q78 232 66 214Z"/></g>
+<path d="M600 104Q596 84 574 74L578 96ZM600 226Q596 246 574 256L578 234Z" fill="#b3122b"/>
+<text x="22" y="171" transform="rotate(-90 22 165)">پێشەوە</text><text x="626" y="171" transform="rotate(90 626 165)">دواوە</text><text x="345" y="40">لای ڕاست</text><text x="345" y="307">لای چەپ</text></svg>`;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+// ---- live VIN plate ----
+const PART=[[0,3,'دروستکەر','#8fd0ff'],[3,8,'جۆر و مۆدێل','#ffd0c7'],[8,9,'','#9aa3c0'],[9,10,'ساڵ','#ff8570'],[10,11,'','#9aa3c0'],[11,17,'ژمارەی تایبەت','#8fd0ff']];
+$('plate').innerHTML=[...Array(17)].map((_,i)=>`<i style="--c:${PART.find(p=>i>=p[0]&&i<p[1])[3]}"></i>`).join('')+PART.map(p=>`<span style="--c:${p[3]};grid-column:${p[0]+1}/${p[1]+1}">${p[2]}</span>`).join('');
+const MK=[[/^5N[PM]/,'Hyundai'],[/^[123]F/,'Ford'],[/^[123]G/,'GM'],[/^([12]H|JH|5[FJ]|19)/,'Honda'],[/^(JT|[245]T)/,'Toyota'],[/^(JN|[135]N)/,'Nissan'],[/^KM/,'Hyundai'],[/^(KN|5X)/,'Kia'],[/^([123]C|1J)/,'Chrysler / Dodge / Jeep'],[/^(WB|5U)/,'BMW'],[/^WA/,'Audi'],[/^(WD|W1|4J)/,'Mercedes-Benz'],[/^(JM|3M)/,'Mazda'],[/^(JF|4S)/,'Subaru'],[/^(5Y|7S)/,'Tesla'],[/^(WV|[13]V)/,'Volkswagen']];
+const maker=v=>MK.find(x=>x[0].test(v))?.[1];
+const year=v=>{const i='ABCDEFGHJKLMNPRSTVWXY123456789'.indexOf(v[9]);return/^[1-5]/.test(v)&&i>=0?1980+i+(/[A-Z]/.test(v[6])?30:0):null};
+const clean=()=>$('vin').value.toUpperCase().replace(/[\s-]/g,'');
+const plate=v=>[...$('plate').querySelectorAll('i')].forEach((c,i)=>{c.textContent=v[i]||'';c.classList.toggle('on',!!v[i])});
+$('vin').oninput=()=>{const v=clean();plate(v);if(!v)return;$('msg').textContent=[`${Math.min(v.length,17)} لە 17`,from(v)&&'وڵات: '+from(v),maker(v)&&'دروستکەر: '+maker(v),v.length>9&&year(v)&&'ساڵ: '+year(v)].filter(Boolean).join('، ')};
+
+const WHY=z=>!z.length?'':z.length===9?'زیان لە هەموو لایەکە، پێویستی بە پشکنینی شاسی هەیە.':z.every(x=>x[0]==='F')?'لێدان لە پێشەوە بەگشتی سپەر، بۆنێت، ڕادیەتەر و لایتەکان دەگرێتەوە، و لەوانەیە ئێربەگیش کرابێتەوە.':z.every(x=>x[0]==='B')?'لێدان لە دواوە بەگشتی سپەری دواوە، سنووق و ژێر سنووق دەگرێتەوە.':'لێدان لە تەنیشت بەگشتی دەرگا، چامورلغ و پایەی ناوەڕاست دەگرێتەوە.';
+const WHAT={'ئاو تێچوون (لافاو)':'ئاو دەچێتە ناو کارەبا و مەکینە. کێشەکان لەوانەیە مانگێک دواتر دەربکەون.','سووتان':'ئاگر بەرکەوتووە، وایەر و پلاستیکەکان دەبێت بە وردی ببینرێن.','هەڵگەڕانەوە':'سەیارەکە وەرگەڕاوە. سەقف و پایەکان دەبێت بپشکنرێن.','شاسی':'زیان لە شاسی یەکێکە لە مەترسیدارترین جۆرەکان.','تەرزە':'تەرزە بەگشتی تەنها بۆدی قۆپاندووە.'};
+const iso=t=>t?'\u2066'+t+'\u2069':'';
+const style=x=>!x?'':WHAT[x.ku]||(x.k==='crash'?WHY(x.z):'');
+const ORD=['نوێترین تۆمار','تۆماری پێشوو','تۆماری پێشووتر'];
+
+const rec=(date,damage,damage2,miles,title,price,color,auction='copart')=>({auction,lot:'نموونە',date,damage,damage2,miles,title,price,color,photos:[]});
+const SP=(make,model,year,body,cylinders,liters,hp,drive)=>({make,model,year,body,cylinders,liters,hp,fuel:'Gasoline',drive,gearbox:'Automatic',country:'UNITED STATES'});
+const DEMO=[
+{specs:SP('FORD','F-150','2018','Pickup','6','3.5','375','4WD'),records:[rec('2024-05-20','FRONT END','RIGHT FRONT',98400,'SALVAGE CERTIFICATE',9200,'BLUE'),rec('2022-02-11','REAR END',null,61200,'CLEAR TITLE',16400,'BLUE','iaai'),rec('2020-08-03','MINOR DENT/SCRATCHES',null,33900,'CLEAR TITLE',21800,'BLUE')]},
+{specs:SP('نموونە','SUV','2020','SUV','4','2.5','187','AWD'),records:[rec('2023-10-02','LEFT SIDE',null,52300,'REBUILT',8900,'WHITE'),rec('2022-12-15','LEFT SIDE','REAR END',47100,'SALVAGE',5600,'WHITE','iaai')]},
+{specs:SP('نموونە','سێدان','2021','Sedan','4','2.5','203','FWD'),records:[rec('2023-09-14','WATER/FLOOD','FRONT END',41200,'SALVAGE CERTIFICATE',4800,'SILVER')]}];
+const demo=i=>({sample:1,vin:'',specs:DEMO[i].specs,recalls:[{part:'FUEL SYSTEM, GASOLINE'}],auction:{state:'found',records:DEMO[i].records}});
+
+const go=(el,b='start')=>el.scrollIntoView({block:b,behavior:calm?'auto':'smooth'});
+function stageOn(txt){$('stage').hidden=false;$('nm').textContent=txt;$('ty').textContent='';$('sets').innerHTML='';sets=[];spin([],'');$('none').hidden=true;$('stage').classList.remove('nil');['v','nav','r'].forEach(i=>$(i).hidden=true)}
+
+function show(d){
+ const A=d.auction,R=A.records,s=d.specs||{},ds=R.flatMap(r=>[dmg(r.damage),dmg(r.damage2)]).filter(Boolean),ts=R.map(r=>ttl(r.title)).filter(Boolean),found=A.state==='found';
+ const zs=new Set(ds.flatMap(x=>x.z)),crash=ds.some(x=>x.k==='crash'),harm=ds.some(x=>x.k==='harm')||ts.some(t=>t.bad),light=ds.some(x=>x.k==='light'),hit=R.filter(r=>[dmg(r.damage),dmg(r.damage2)].some(x=>x&&x.k!=='none'&&x.k!=='light'));
+ const name=[s.year,s.make,s.model,s.trim].filter(Boolean).join(' ')||[year(d.vin||''),maker(d.vin||'')].filter(Boolean).join(' ');
+ const list=[...new Set(ds.filter(x=>x.k!=='none').map(x=>x.ku))].join('، ');
+ // stage: only real photos of this car
+ $('stage').hidden=false;$('nm').innerHTML=L(name);
+ $('nt').textContent=d.sample?'لە ڕاپۆرتی ڕاستەقینەدا، وێنەکانی مەزادی هەمان سەیارە لێرە بە 3D دەسووڕێن.':A.state==='off'?'تا داتابەیسی مەزادەکان نەبەسترێت، وێنەی ئەم سەیارەیە نایەت.':'هیچ وێنەیەکی ئەم سەیارەیە لە مەزادەکاندا نەدۆزرایەوە.';
+ photos(R.map((r,i)=>[(ORD[i]||'تۆماری '+(i+1))+(r.date?' '+iso(day(r.date)):''),r.photos||[]]).filter(x=>x[1].length));
+ // verdict
+ let h,p;
+ if(found&&(crash||harm)){h=crash?`ئەم سەیارەیە ${hit.length>1?hit.length+' جار ':''}دەعم یان زیانی بۆ تۆمارکراوە`:'ئەم سەیارەیە زیانی تۆمارکراوی هەیە';p=list?'شوێن یان جۆری زیان: '+list+'.':'سەنەدەکەی پاک نییە، وردەکاری لە خوارەوەیە.'}
+ else if(found&&light){h='تەنها زیانی بچووک تۆمارکراوە';p='لە مەزاد فرۆشراوە، بەڵام دەعمی گەورەی تێدا نەنووسراوە.'}
+ else if(found){h='لە مەزاد فرۆشراوە، زیانی دەعم نەنووسراوە';p='هۆکاری فرۆشتنەکەی لە مەزاد بپرسە و سەیارەکە بە وەستا بپشکنە.'}
+ else if(A.state==='none'){h='هیچ تۆمارێکی دەعم نەدۆزرایەوە';p='ئەمە مانای ئەوە نییە کە بێ دەعمە. لەوانەیە دەعمەکەی لێرە یان لە وڵاتێکی تر ڕوویدابێت و تۆمار نەکرابێت.'}
+ else if(A.state==='off'){h='بەشی دەعم هێشتا نەبەستراوە';p='تا کلیلی داتابەیسی مەزادەکان دانەنرێت، نازانرێت دەعمی هەبووە یان نا. خوارەوە زانیاریی خودی ڤینەکەیە.'}
+ else{h='نەتوانرا مێژووی دەعم بهێنرێت';p='داتابەیسی مەزادەکان وەڵامی نەدایەوە. دووبارە هەوڵ بدەرەوە، ئەمە مانای بێ دەعمی نییە.'}
+ $('v').className=found&&(crash||harm)?'bad':'';
+ $('vb').innerHTML=`<span class="tag">${d.sample?'ڕاپۆرتی نموونە، زانیارییەکان ڕاستەقینە نین':`${L(name)} ${L(d.vin)}`}</span><div class="big">${h}</div><p>${esc(p)}</p>${d.sample?'':`<div class="acts"><button id="cp">کۆپی ڕاپۆرت</button>${self.claude?'':'<button id="pr">چاپکردن / PDF</button>'}</div>`}`;
+ // mileage
+ const o=R.filter(r=>r.date&&r.miles>0).sort((a,b)=>a.date<b.date?-1:1),back=o.find((r,i)=>i&&r.miles<o[i-1].miles),f=o[0],l=o[o.length-1],yrs=o.length>1?(new Date(l.date)-new Date(f.date))/31557600000:0;
+ const K=m=>Math.round(m*1.609),perY=yrs>.25&&!back?Math.round(K(l.miles-f.miles)/yrs/100)*100:0,mx=Math.max(1,...o.map(r=>r.miles));
+ // written summary
+ const say=[];
+ say.push(`ئەم ڕاپۆرتە بۆ ${iso(name)||'ئەم سەیارەیە'} ئامادەکراوە${s.body?'، جۆری '+(tr('body',s.body)):''}${s.country?'، دروستکراوی '+tr('land',s.country):''}.`);
+ if(found){say.push(`${R.length} جار لە مەزاد تۆمارکراوە${f&&l&&f!==l?`، لە ${iso(day(f.date))} تا ${iso(day(l.date))}`:''}. ${hit.length?`لە ${hit.length} تۆماردا زیان نووسراوە.`:'لە هیچ تۆمارێکدا زیانی گەورە نەنووسراوە.'}`);
+  if(hit[0]){const a=dmg(hit[0].damage)?.k!=='none'?dmg(hit[0].damage):dmg(hit[0].damage2);say.push(`نوێترین زیان لە ${iso(day(hit[0].date))||'بەرواری نەزانراو'} بووە: ${a.ku}. ${style(a)}`)}
+  if(l)say.push(back?'کیلۆمەترەکان ڕێک نین و گومانی گەڕاندنەوەی عەداد هەیە.':`دوایین کیلۆمەتری تۆمارکراو ${num(K(l.miles))} کم بووە.`)}
+ else say.push(p);
+ const bt=ts.find(t=>t.bad),q=(t,c,v)=>`<li><span>${t}</span><b class="${c}">${v}</b></li>`,no=found?['y','تۆمار نەکراوە']:A.state==='none'?['','هیچ تۆمارێک نییە']:['','نازانرێت'],has2=re=>ds.some(x=>re.test(x.ku));
+ const chk=[q('دەعم و پێکدادان',...(crash?['x','هەیە']:no)),q('لافاو و ئاو',...(has2(/لافاو/)?['x','هەیە']:no)),q('سووتان',...(has2(/سووتان/)?['x','هەیە']:no)),q('سەنەد',...(bt?['x',esc(bt.ku)]:ts.length?['y',esc(ts[0].ku)]:['','نازانرێت'])),q('عەداد',...(back?['x','گومانی گەڕاندنەوە']:o.length>1?['y','ڕێکە لە تۆمارەکاندا']:['','زانیاری کەمە'])),q('جاری فرۆشتن لە مەزاد',...(found?['',R.length]:no)),q('وێنەی مەزاد',...(found?['',num(R.reduce((a,r)=>a+(r.photos?.length||0),0))]:no)),q('بانگهێشتنەوە بۆ مۆدێلەکە',...(d.recalls?[d.recalls.length?'x':'y',d.recalls.length]:['','نازانرێت']))];
+ const S=[];const sec=(id,nav,t,b)=>S.push([id,nav,`<section id="s-${id}"><h2>${t}</h2>${b}</section>`]);
+ sec('sum','پوختە','پوختەی ڕاپۆرت',`<div class="lead">${say.map(x=>`<p>${esc(x)}</p>`).join('')}</div><ul class="src" style="margin-top:22px">${chk.join('')}</ul>`);
+ if(R.length)sec('dmg','مێژووی دەعم','مێژووی دەعم، لە نوێوە بۆ کۆن',`${A.partial?'<p class="warn">بەشێک لە تۆمارەکان نەهات، لەوانەیە زیاتر هەبێت.</p>':''}${R.map((r,i)=>{const a=dmg(r.damage),b=dmg(r.damage2),t=ttl(r.title),bad=[a,b].some(x=>x&&(x.k==='crash'||x.k==='harm')),n=r.photos?.length||0;
+  return`<div class="rec"><div><span class="when">${ORD[i]||'تۆماری '+(i+1)}${r.date?'، '+L(day(r.date)):''}</span><h3 class="${bad?'':'ok'}">${esc(a?.ku||'جۆری زیان نەنووسراوە')}${b?' و '+esc(b.ku):''}</h3></div>${[...new Set([style(a),style(b)])].filter(Boolean).map(x=>`<p>${x}</p>`).join('')}${facts([['مەزاد',({copart:'Copart',iaai:'IAAI'})[r.auction]||r.auction],['سەنەد',t?.ku],['ڕێی بڕیو',r.miles!=null?km(r.miles):null],['نرخی فرۆشتن',r.price?'$'+num(r.price):null],['ژمارەی لۆت',r.lot],['ژمارەی وێنە',n||(d.sample?'لە ڕاپۆرتی ڕاستەقینەدا دێن':'وێنە نییە')]])}${n?`<div class="ph">${r.photos.map((u,j)=>`<a href="${esc(u)}" target="_blank" rel="noreferrer"><img src="${esc(u)}" loading="lazy" referrerpolicy="no-referrer" alt="وێنەی ${j+1} لە ${n}"></a>`).join('')}</div>`:''}</div>`}).join('')}`);
+ if(found){const P=[['F','پێشەوە: سپەر، بۆنێت، لایت'],['R','لای ڕاست: دەرگا و چامورلغ'],['L','لای چەپ: دەرگا و چامورلغ'],['B','دواوە: سپەر و سنووق'],['MC','سەقف']];
+  const inP=c=>c==='MC'?zs.has('MC'):c==='F'||c==='B'?zs.has(c+'C'):zs.has('M'+c),near=c=>c!=='MC'&&[...zs].some(z=>z.includes(c));
+  sec('part','بەشەکان','بەشەکانی سەیارە',`<div class="two">${MAPSVG}<ul class="src">${P.map(([c,t])=>q(t,...(inP(c)?['x','زیانی تۆمارکراو']:near(c)?['x','گۆشەیەکی زیانی هەیە']:['y','زیان نەنووسراوە']))).join('')}</ul></div>`)}
+ if(o.length)sec('km','ڕێی بڕیو','ماوەی ڕۆشتن',`${back?'<p class="warn">ئاگاداربە: کیلۆمەتر لە تۆمارێکی نوێتردا کەمترە. لەوانەیە عەداد گەڕێندرابێتەوە.</p>':''}<div class="km">${o.map((r,i)=>`<div><span>${L(day(r.date))}، <b>${km(r.miles)}</b></span><i class="${i&&r.miles<o[i-1].miles?'x':''}" style="width:${Math.max(3,r.miles/mx*100)}%"></i></div>`).join('')}</div>${perY?`<p style="margin-top:14px">لە نێوان ئەم تۆمارانەدا ساڵانە نزیکەی ${num(perY)} کم ڕۆیشتووە.</p>`:''}<div class="ask"><label for="odo">عەدادی ئێستا بە کیلۆمەتر:</label><input id="odo" inputmode="numeric" placeholder="بۆ نموونە 180000"><span id="odr" role="status"></span></div>`);
+ sec('spec','تایبەتمەندی','تایبەتمەندیی سەیارە',d.specs?facts([['سەیارە',name],['جۆر',tr('body',s.body)],['مەکینە',[s.cylinders&&s.cylinders+' سلندەر',s.liters&&(+s.liters).toFixed(1)+'L'].filter(Boolean).join('، ')],['هێز',s.hp&&Math.round(s.hp)+' hp'],['سووتەمەنی',tr('fuel',s.fuel)],['گێڕ',tr('gear',s.gearbox)],['پاڵنان',tr('drive',s.drive)],['شوێنی دروستکردن',tr('land',s.country)]]):facts([['وڵاتی دروستکەر بەپێی ڤین',from(d.vin)||'نەزانراو'],['دروستکەر',maker(d.vin)],['ساڵ',year(d.vin)],['ژمارەی پشکنینی ڤین',digit(d.vin)?'دروستە':/^[1-5]/.test(d.vin)?'هەڵەیە، ڤینەکە دووبارە بخوێنەوە':'بۆ ئەم وڵاتە مەرج نییە']]));
+ if(d.recalls)sec('rc','بانگهێشتنەوە',d.recalls.length?`${d.recalls.length} بانگهێشتنەوەی کۆمپانیا بۆ ئەم مۆدێلە`:'هیچ بانگهێشتنەوەیەک بۆ ئەم مۆدێلە نەدۆزرایەوە',d.recalls.length?`<p>ئەمانە بۆ مۆدێل و ساڵەکەن، نەک تایبەت بەم سەیارەیە. لە وەکیل بپرسە چاککراوە یان نا.</p><ul>${d.recalls.map(r=>`<li>${L(tr('part',r.part))}${r.id?` (${L(r.id)})`:''}${r.parkIt?' <span class="warn">تا چاک دەکرێت لێی مەخوڕە</span>':''}</li>`).join('')}</ul>`:'');
+ const C=['ئەستووری بۆیە بە ئامێر لە هەموو پارچەکان بپێوە','جیاوازیی بۆشایی نێوان دەرگا و بۆنێت و سنووق ببینە'],z=[...zs];
+ if(z.some(x=>x[0]==='F'))C.push('شاسی پێشەوە، ڕادیەتەر و ئێربەگ بپشکنە');
+ if(z.some(x=>x[0]==='B'))C.push('ژێر فەرشی سنووق بۆ لەحیم و چرچی ببینە');
+ if(z.some(x=>x==='MR'||x==='ML'))C.push('پایەی ناوەڕاست و قفڵی دەرگاکان بپشکنە');
+ if(has2(/لافاو/))C.push('ژێر فەرش و فیشەکانی کارەبا بۆ ژەنگ و شێ ببینە');
+ C.push('بە کۆمپیوتەر هەموو سیستەمەکان سکان بکە، بەتایبەتی ئێربەگ');
+ sec('chk','پشکنین','پێش کڕین ئەمانە بپشکنە',`<ul>${C.map(c=>`<li>${c}</li>`).join('')}</ul>`);
+ if(!d.sample){const Q=A.sources||[],SS=[['NHTSA، تایبەتمەندی و بانگهێشتنەوە',d.specs?'y':'x',d.specs?'هات':'نەهات'],...(Q.length?Q.map(x=>[`Copart و IAAI لە ڕێی ${x.name}`,x.ok?'y':'x',x.ok?'پشکنرا':'وەڵامی تەواو نەبوو']):[['Copart و IAAI',A.state==='off'?'':'x',A.state==='off'?'نەبەستراوە':'نەهات']])];
+  sec('src','سەرچاوە','سەرچاوەکان',`<ul class="src">${SS.map(x=>q(esc(x[0]),x[1],x[2])).join('')}</ul><div class="note" style="margin-top:22px"><p>بۆ دڵنیایی زیاتر، ڤینەکە کۆپی بکە و لەم وێبسایتانەدا بیپشکنە. CARFAX و AutoCheck پارەیین.</p><div class="acts"><button id="cv">کۆپی ڤین</button><a href="https://finalbid.vin/en" target="_blank" rel="noreferrer">FinalBid</a><a href="https://www.nicb.org/vincheck" target="_blank" rel="noreferrer">NICB</a><a href="https://www.carfax.com" target="_blank" rel="noreferrer">CARFAX</a><a href="https://www.autocheck.com" target="_blank" rel="noreferrer">AutoCheck</a></div></div>`)}
+ $('r').innerHTML=S.map(x=>x[2]).join('');$('nav').firstChild.innerHTML=S.map(x=>`<button data-go="s-${x[0]}">${x[1]}</button>`).join('');
+ if($('zones')){$('zones').innerHTML=zoneRects();ALL.forEach(x=>$('z'+x).classList.toggle('on',zs.has(x)))}
+ ['v','nav','r'].forEach(i=>$(i).hidden=false);
+ if($('odo'))$('odo').oninput=e=>{const v=+e.target.value.replace(/[٠-٩۰-۹]/g,c=>c.charCodeAt(0)&15).replace(/\D/g,''),m=Math.max(...o.map(r=>K(r.miles)));$('odr').className=v&&v<m?'warn':'';$('odr').textContent=!v?'':v<m?`کەمترە لە ${num(m)} کم ـی تۆمارکراو. لەوانەیە عەداد گەڕێندرابێتەوە.`:`لە دوایین تۆمارەوە ${num(v-K(l.miles))} کم ڕۆیشتووە.`};
+ const plain=[`ڕاپۆرتی ڤین ${d.vin}`,name,h,...say,...R.map((r,i)=>[ORD[i]||'تۆماری '+(i+1),day(r.date),[dmg(r.damage)?.ku,dmg(r.damage2)?.ku].filter(Boolean).join(' و '),ttl(r.title)?.ku,r.miles!=null?km(r.miles):'',r.price?'$'+num(r.price):''].filter(Boolean).join('، '))].filter(Boolean).join('\n');
+ const copy=(id,t)=>{const b=$(id);if(b)b.onclick=()=>navigator.clipboard.writeText(t).then(()=>b.textContent='کۆپی کرا',()=>b.textContent='کۆپی نەکرا')};
+ copy('cp',plain);copy('cv',d.vin);if($('pr'))$('pr').onclick=()=>print();
+ go($('stage'));
+}
+$('nav').onclick=e=>{const i=e.target.dataset.go;if(i)go($(i))};
+document.querySelector('.try').onclick=e=>{const i=e.target.dataset.s;if(i==null||$('go').disabled)return;stageOn('');show(demo(+i))};
+$('f').onsubmit=async e=>{e.preventDefault();const v=clean(),m=$('msg');
+ if(v.length!==17)return m.textContent=`ڤین دەبێت 17 پیت و ژمارە بێت، ئەمە ${v.length} ـە.`;
+ if(!okShape(v))return m.textContent='ڤین پیتی I و O و Q ـی تێدا نییە. لەوانەیە 1 یان 0 بێت.';
+ m.textContent='دەگەڕێم…';$('go').disabled=true;$('vin').blur();stageOn('لە NHTSA، Copart و IAAI دەگەڕێم…');$('stage').classList.add('seek');go($('stage'));
+ try{let d=null,st=0;const t0=Date.now();try{const r=await fetch('/api/report/'+v);st=r.status;if(r.ok)d=await r.json()}catch{}
+  if(!calm)await wait(Math.max(0,900-(Date.now()-t0)));
+  if(st===429){m.textContent='گەڕانەکان زۆر بوون. خولەکێک چاوەڕێ بکە.';$('stage').hidden=true;return}
+  show(d?.auction?d:{vin:v,specs:null,recalls:null,auction:{state:self.claude||st===404?'off':'error',records:[]}});
+  m.textContent=/^[1-5]/.test(v)&&!digit(v)?'ئاگاداربە: ژمارەی پشکنینی ڤینەکە ناگونجێت. پیتەکان دووبارە ببینەوە.':'ڕاپۆرتەکە ئامادەیە.';
+ }finally{$('go').disabled=false;$('stage').classList.remove('seek')}};
+
+// ---- real photos on a 3D ring: drag to turn, tap to enlarge ----
+const ring={n:0,a:0,v:0,drag:null,on:false,idle:0,mine:[]};
+function spin(list,label){
+ const P=list.slice(0,24),n=P.length,w=Math.min(box().clientWidth*.74,520),slots=Math.max(n,5),r=w/2/Math.tan(Math.PI/slots)+14;
+ ring.n=n;ring.list=list;ring.step=360/slots;ring.a=0;ring.v=0;ring.idle=performance.now();
+ $('ring').style.setProperty('--w',w+'px');$('ring').dataset.r=r;
+ $('ring').innerHTML=P.map((u,i)=>`<img src="${esc(u)}" data-i="${i}" draggable="false" referrerpolicy="no-referrer" alt="${esc(label)}، وێنەی ${i+1} لە ${n}" style="transform:rotateY(${i*ring.step}deg) translateZ(${r}px)">`).join('');
+ $('none').hidden=!!n;st.classList.toggle('nil',!n);$('turn').hidden=n<2;turn();if(n>1&&!calm&&!ring.on){ring.on=true;requestAnimationFrame(tick)}}
+const box=()=>$('stage');
+const front=()=>{const i=Math.round(-ring.a/ring.step),m=Math.round(360/ring.step);return((i%m)+m)%m};
+function turn(){const r=+$('ring').dataset.r||0;$('ring').style.transform=`translateZ(${-r}px) rotateX(-3deg) rotateY(${ring.a}deg)`;
+ const f=front();[...$('ring').children].forEach((c,i)=>{const d=Math.abs(((i*ring.step+ring.a)%360+540)%360-180);c.style.opacity=d>95?0:1-d/190;c.style.pointerEvents=i===f?'auto':'none'});
+ $('cnt').textContent=ring.n?`${Math.min(f,ring.n-1)+1} / ${ring.n}`:''}
+// swing back and forth when the photos do not fill the whole circle
+const lim=()=>{const full=ring.n*ring.step>=359;if(full)return;const lo=-(ring.n-1)*ring.step;if(ring.a>0){ring.a=0;ring.v=0;ring.dir=-1}else if(ring.a<lo){ring.a=lo;ring.v=0;ring.dir=1}};
+function tick(t){if($('stage').hidden||ring.n<2){ring.on=false;return}
+ if(ring.drag==null){if(Math.abs(ring.v)>.03){ring.a+=ring.v;ring.v*=.94}else if(t-ring.idle>2500)ring.a+=(ring.dir||-1)*.16;lim();turn()}requestAnimationFrame(tick)}
+const st=$('stage');
+st.onpointerdown=e=>{if(e.target.closest('button,label,input')||ring.n<1)return;ring.drag=e.clientX;ring.moved=0;ring.v=0;st.setPointerCapture(e.pointerId)};
+st.onpointermove=e=>{if(ring.drag==null)return;const d=e.clientX-ring.drag;ring.moved+=Math.abs(d);ring.v=d*.16;ring.a+=ring.v;ring.drag=e.clientX;lim();turn()};
+st.onpointerup=e=>{if(ring.drag==null)return;ring.drag=null;ring.idle=performance.now();if(ring.moved<8)zoom(ring.list[Math.min(front(),ring.n-1)])};
+st.onpointercancel=()=>{ring.drag=null};
+const nudge=k=>{const to=Math.round(ring.a/ring.step)*ring.step-k*ring.step;ring.v=0;ring.a=to;ring.idle=performance.now()+3000;lim();turn()};
+$('nx').onclick=()=>nudge(1);$('pv').onclick=()=>nudge(-1);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('big').hidden=true;else if(!$('stage').hidden&&e.target.tagName!=='INPUT'){if(e.key==='ArrowLeft')nudge(1);if(e.key==='ArrowRight')nudge(-1)}});
+function zoom(u){if(!u)return;$('bigi').src=u;$('big').hidden=false;$('bigx').focus()}
+$('big').onclick=e=>{if(e.target.id!=='bigi')$('big').hidden=true};
+$('big').onpointermove=e=>{if(calm)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$('bigi').style.transform=`rotateY(${x*16}deg) rotateX(${-y*12}deg)`};
+let sets=[];
+function photos(list){sets=list;$('sets').innerHTML=list.length>1?list.map((x,i)=>`<button data-k="${i}">${esc(x[0])}</button>`).join(''):'';pickSet(0)}
+function pickSet(k){const x=sets[k];[...$('sets').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('ty').textContent=x?`${x[0]}، ${x[1].length} وێنەی ڕاستەقینە`:'';spin(x?x[1]:[],x?x[0]:'')}
+$('sets').onclick=e=>{const k=e.target.dataset.k;if(k!=null)pickSet(+k)};
+$('my').onclick=()=>{if($('stage').hidden){stageOn('وێنەکانی سەیارەکەت');$('nt').textContent='چەند وێنەیەک لە دەوری سەیارەکەت هەڵبژێرە.';spin([],'')}$('own').click();go($('stage'))};
+$('own').onchange=e=>{const f=[...e.target.files].filter(x=>x.type.startsWith('image/'));e.target.value='';if(!f.length)return;ring.mine.forEach(u=>URL.revokeObjectURL(u));ring.mine=f.slice(0,24).map(x=>URL.createObjectURL(x));
+ const keep=sets.filter(x=>x[0]!=='وێنەکانی خۆت');photos([...keep,['وێنەکانی خۆت',ring.mine]]);pickSet(keep.length)};
+let rw=0;new ResizeObserver(()=>{const w=box().clientWidth;if(w&&w!==rw&&ring.list){rw=w;const a=ring.a;spin(ring.list,'');ring.a=a;turn()}}).observe(st);
+}</script>
+<script type="module">const h=self.claude?.hot,e=document.getElementById('vin');e.addEventListener('input',()=>h?.snapshot(()=>({v:e.value})));h?.ready(d=>{if(d?.v){e.value=d.v;e.dispatchEvent(new Event('input'))}})</script>
+</body></html>
