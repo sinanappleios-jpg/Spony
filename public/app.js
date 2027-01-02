@@ -104,7 +104,11 @@ $("lock").onsubmit=async e=>{e.preventDefault();$("e4").hidden=true;$("enter").d
   catch(x){$("e4").textContent=LOCK[x.why]||"پەیوەندی نەکرا. دووبارە هەوڵ بدەرەوە.";$("e4").hidden=false}$("enter").disabled=false};
 
 draw();digitsIn();
-if(/^\/admin\/?$/.test(location.pathname)){$("shop").hidden=true;$("office").hidden=false;load();setInterval(()=>document.hidden||$("book").hidden||load(),8000)}
+if(/^\/admin\/?$/.test(location.pathname)){
+  /* So that it goes on the home screen as its own app. */
+  document.title="کۆنترۆڵی ONYX";$("touch").href="/icon-admin.png";$("apptitle").content="کۆنترۆڵی ONYX";
+  const m=el("meta");m.name="apple-mobile-web-app-capable";m.content="yes";document.head.append(m);const b=el("meta");b.name="apple-mobile-web-app-status-bar-style";b.content="black-translucent";document.head.append(b);
+  $("shop").hidden=true;$("office").hidden=false;load();setInterval(()=>document.hidden||$("book").hidden||load(),8000)}
 else{order=keep.get();if(order)done(false);
   call("shop").then(v=>{$("form").hidden=!!order||!v.open;$("closed").hidden=!!order||v.open;live=v.open}).catch(()=>{$("form").hidden=true;$("closed").hidden=!!order})}
 }
